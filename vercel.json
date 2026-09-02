@@ -1,0 +1,8 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.protext.org" }], "destination": "https://protext.org/$1", "permanent": true }
+  ]
+}

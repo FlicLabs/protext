@@ -11,7 +11,7 @@ const email = `${handle}@example.test`;
 const password = "correct horse battery";
 const log = (...a) => console.log("·", ...a);
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
 const page = await (await browser.newContext()).newPage();
 
 // 1. claim

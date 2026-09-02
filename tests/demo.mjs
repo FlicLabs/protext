@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const BASE = process.env.BASE ?? "http://localhost:3100";
 const h = "s" + Date.now().toString(36);
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
 const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
 page.on("pageerror", (e) => console.log("PAGEERROR", e.message));
 await page.goto(`${BASE}/claim?handle=${h}`); await page.waitForLoadState("networkidle");
