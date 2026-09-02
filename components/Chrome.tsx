@@ -38,7 +38,7 @@ export function Footer() {
         <Link href="/spec">Specification</Link>
         <a href="/.well-known/openid-configuration">OpenID discovery</a>
         <a href="/.well-known/protext.json">protext.json</a>
-        <a href="https://github.com/persist-ventures/protext">Source (MIT)</a>
+        <a href="https://github.com/FlicLabs/protext">Source (MIT)</a>
         <span>Your data. Working for you.</span>
       </footer>
     </div>

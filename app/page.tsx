@@ -45,7 +45,7 @@ export default async function Home() {
           <div style={{ display: "flex", gap: "1rem", marginTop: ".9rem", flexWrap: "wrap" }} className="small">
             <Link href="/demo">See it fill a form →</Link>
             <Link href="/spec">Read the spec →</Link>
-            <a href="https://github.com/persist-ventures/protext">Source, MIT →</a>
+            <a href="https://github.com/FlicLabs/protext">Source, MIT →</a>
           </div>
         </section>
 

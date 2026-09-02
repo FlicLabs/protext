@@ -14,7 +14,7 @@ export default async function Spec() {
       <Nav />
       <main className="wrap">
         <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap", marginTop: "1rem" }} className="small">
-          <a href="https://github.com/persist-ventures/protext/blob/main/SPEC.md">SPEC.md on GitHub</a>
+          <a href="https://github.com/FlicLabs/protext/blob/main/SPEC.md">SPEC.md on GitHub</a>
           <a href="/.well-known/openid-configuration">openid-configuration</a>
           <a href="/.well-known/protext.json">protext.json</a>
           <a href="/.well-known/jwks.json">jwks.json</a>

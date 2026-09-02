@@ -1,6 +1,6 @@
 # PROTEXT/0.1 — Sign in with context
 
-**Status:** Draft 0.1 · September 2026 · MIT · [github.com/persist-ventures/protext](https://github.com/persist-ventures/protext)
+**Status:** Draft 0.1 · September 2026 · MIT · [github.com/FlicLabs/protext](https://github.com/FlicLabs/protext)
 
 Protext is an open protocol for signing into an application with context the person owns. It is a profile of OpenID Connect: an ordinary OIDC relying party can sign a person in with Protext today and receive a name and email; a Protext-aware relying party additionally receives a **context bundle** — typed items with provenance — limited to exactly the items the person ticked.
 

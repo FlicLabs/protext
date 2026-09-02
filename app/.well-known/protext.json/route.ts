@@ -17,7 +17,7 @@ export function GET() {
     personhood_issuers: [], // 0.1: reserved; see spec §7
     import_sources: ["teammeet.io", "america.co", "chatgpt", "claude", "gemini", "manual"],
     sdk: `${ISSUER}/sdk.js`,
-    source: "https://github.com/persist-ventures/protext",
+    source: "https://github.com/FlicLabs/protext",
     license: "MIT",
   }, { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=3600" } });
 }
