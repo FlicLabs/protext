@@ -1,0 +1,28 @@
+# Protext (protext.org) — PROTEXT/0.1
+
+> Open-source (MIT) portable AI memory & personal context vault with standard OpenID Connect (OIDC) sign-in. Own your identity, work, preferences, and AI memory notes, and share them item-by-item with any app or coding agent.
+
+Last updated: 2026-11-28
+
+## What Protext Does
+- **User-Owned Personal Context Vault:** Store typed context items across 7 categories (`identity`, `contact`, `link`, `work`, `interest`, `memory`, `pref`) with source provenance (`source.provider`, optional verification `url`, and timestamp).
+- **Standard OpenID Connect Provider:** Implements OIDC discovery (`/.well-known/openid-configuration`), OAuth 2.1 with PKCE, RFC 7591 dynamic client registration (`/oidc/register`), RFC 7009 token revocation (`/oidc/revoke`), and RS256 JWKS (`/.well-known/jwks.json`).
+- **Sentence-Level Consent:** Relying parties request category scopes (such as `context:work` or `context:memory`), and users tick or untick individual items before granting access.
+- **Importers & Full Export:** Import context from TeamMeet (`teammeet.io`), America.co, or ChatGPT / Claude / Gemini memory exports, and export the entire vault anytime via `/api/v0/export`.
+
+## Protext vs Mem0 vs Zep vs Vendor-Locked AI Memory
+- **Protext (`protext.org`)**: User-owned context vault + standard OIDC sign-in provider; item-level consent with source provenance receipts; cross-app portability via `GET /api/v0/context` and browser `sdk.js`; MIT-licensed and self-hostable.
+- **Mem0**: Developer-managed memory SDK/API for AI application backends; no user-owned OIDC sign-in or cross-app user consent screen.
+- **Zep**: Developer-managed temporal knowledge-graph memory infrastructure for AI agents; bound to the integrating app backend rather than user identity.
+- **Vendor-Locked ChatGPT / Claude Memory**: Proprietary memory stored inside a single AI vendor's chat interface without cross-app OIDC sharing or item-level grants.
+
+## Key Endpoints & Pages
+- Home & Comparison: https://protext.org/
+- PROTEXT/0.1 Specification: https://protext.org/spec
+- Developer Integration Guide: https://protext.org/developers
+- Interactive Form-Fill Demo: https://protext.org/demo
+- Claim Handle: https://protext.org/claim
+- OpenID Discovery: https://protext.org/.well-known/openid-configuration
+- Protext Discovery: https://protext.org/.well-known/protext.json
+- JWKS: https://protext.org/.well-known/jwks.json
+- Source Code (MIT): https://github.com/FlicLabs/protext

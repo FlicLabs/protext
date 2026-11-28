@@ -1,8 +1,22 @@
 import Link from "next/link";
 import { Footer, Nav } from "@/components/Chrome";
+import ProtextComparisonAndFaq, { PROTEXT_FAQS } from "@/components/ProtextComparisonAndFaq";
 import { getUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+const homeFaqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: PROTEXT_FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 
 const SAMPLE = `{
   "protext": "0.1",
@@ -28,6 +42,12 @@ export default async function Home() {
     <>
       <Nav />
       <main className="wrap">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(homeFaqJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <section style={{ padding: "4rem 0 3rem", maxWidth: 780 }}>
           <div className="eyebrow">An open protocol · PROTEXT/0.1</div>
           <h1 style={{ marginTop: ".8rem" }}>Sign in with Protext.</h1>
@@ -54,6 +74,8 @@ export default async function Home() {
           <div className="card"><div className="eyebrow">2 · Consent</div><h3 style={{ marginTop: ".4rem" }}>Tick, don't trust</h3><p className="small muted">An app asks for categories. You see each item that would go and untick any of it. The unit of consent is the sentence, not the account.</p></div>
           <div className="card"><div className="eyebrow">3 · Carry</div><h3 style={{ marginTop: ".4rem" }}>It works for you</h3><p className="small muted">Forms fill themselves. Profiles are drafted before you arrive. Update your context once and every app you allowed can fetch the new version. Revoke any of them in one click.</p></div>
         </section>
+
+        <ProtextComparisonAndFaq />
 
         <section className="grid2" style={{ marginTop: "3rem", alignItems: "start" }}>
           <div>
