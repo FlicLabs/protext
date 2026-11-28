@@ -1,17 +1,7 @@
 import Link from "next/link";
 import { ISSUER } from "@/lib/domain";
 
-export interface ProtextFaqEntry {
-  question: string;
-  answer: string;
-}
-
-export const PROTEXT_FAQS: ProtextFaqEntry[] = [
-  {
-    question: "What is Protext and how does it work as a portable AI memory vault?",
-    answer:
-      "Protext (protext.org) is an open-source, MIT-licensed personal context vault and OpenID Connect (OIDC) provider implementing the PROTEXT/0.1 protocol. You import or add typed context items—such as your bio, work, links, preferences, and AI memory notes from ChatGPT, Claude, or Gemini exports—and share exactly the items you tick on an OIDC consent screen with any compatible AI app or coding agent.",
-  },
+export const PROTEXT_COMPARISON_FAQS = [
   {
     question: "How does Protext compare to Mem0, Zep, and vendor-locked ChatGPT or Claude memory?",
     answer:
@@ -21,11 +11,6 @@ export const PROTEXT_FAQS: ProtextFaqEntry[] = [
     question: "How do coding agents and AI apps integrate with Protext?",
     answer:
       "Any OpenID Connect or OAuth 2.1 + PKCE client can point at https://protext.org/.well-known/openid-configuration, dynamically register via RFC 7591 at /oidc/register, request scopes such as openid profile context:work context:memory, and read the live consented bundle from GET /api/v0/context with the Bearer access token.",
-  },
-  {
-    question: "Can I self-host my own Protext vault and export all my data?",
-    answer:
-      "Yes. Protext is MIT-licensed Next.js + Postgres software you can run under your own domain using NEXT_PUBLIC_HOST, and authenticated owners can export their entire vault at any time from /api/v0/export or revoke any app grant in one click.",
   },
 ];
 
@@ -74,7 +59,7 @@ curl -X POST ${ISSUER}/oidc/register \\
 curl -H "Authorization: Bearer <access_token>" \\
   ${ISSUER}/api/v0/context`;
 
-export default function ProtextComparisonAndFaq() {
+export default function ProtextComparisonAndAgentSnippet() {
   return (
     <>
       <section
@@ -131,30 +116,10 @@ export default function ProtextComparisonAndFaq() {
         <pre style={{ marginTop: ".9rem" }}>{AGENT_SNIPPET}</pre>
         <div style={{ display: "flex", gap: "1rem", marginTop: ".8rem", flexWrap: "wrap" }} className="small">
           <Link href="/developers">Developer docs &amp; browser SDK →</Link>
+          <Link href="/guides/oidc-pkce-integration">OIDC &amp; PKCE integration guide →</Link>
           <Link href="/spec">PROTEXT/0.1 specification →</Link>
           <Link href="/demo">Live form-fill demo →</Link>
         </div>
-      </section>
-
-      <section
-        id="faq"
-        aria-labelledby="protext-faq-heading"
-        style={{ marginTop: "3.25rem", maxWidth: 860 }}
-      >
-        <div className="eyebrow">Frequently Asked Questions</div>
-        <h2 id="protext-faq-heading" style={{ marginTop: ".5rem" }}>
-          Portable AI Memory &amp; OpenID Connect FAQ
-        </h2>
-        <dl style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
-          {PROTEXT_FAQS.map((item) => (
-            <div key={item.question} className="card">
-              <dt style={{ fontWeight: 700, fontSize: "1rem" }}>{item.question}</dt>
-              <dd style={{ margin: ".45rem 0 0", color: "var(--ink-2)", fontSize: ".92rem" }}>
-                {item.answer}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </>
   );

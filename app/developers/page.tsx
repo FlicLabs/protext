@@ -1,14 +1,16 @@
+import { publicSEO } from "@/lib/public-seo";
 import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { Footer, Nav } from "@/components/Chrome";
+import { Nav } from "@/components/Chrome";
+import { StaticFooter } from "@/components/StaticChrome";
 import { RegisterClientForm } from "@/components/Forms";
 import { getUser } from "@/lib/auth";
 import { ISSUER } from "@/lib/domain";
 import { deleteClient } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Developers — add Sign in with Protext" };
+export const metadata = publicSEO("/developers");
 
 export default async function Developers() {
   const user = await getUser();
@@ -19,7 +21,7 @@ export default async function Developers() {
       <main className="wrap" style={{ padding: "1.5rem 1.25rem 0" }}>
         <div className="eyebrow">Developers</div>
         <h1 style={{ fontSize: "2.2rem", marginTop: ".3rem" }}>Add “Sign in with Protext”.</h1>
-        <p className="muted" style={{ maxWidth: 640 }}>Protext is OpenID Connect. If your stack already has a “Sign in with Google” integration, point it at <code>{ISSUER}</code> and it works. The extra you get is <code>context</code>.</p>
+        <p className="muted" style={{ maxWidth: 640 }}>Protext is OpenID Connect. If your stack already has a “Sign in with Google” integration, point it at <code>{ISSUER}</code> and it works. The extra you get is <code>context</code>. Read step-by-step <Link href="/guides">implementation guides</Link> or browse <Link href="/lang">10 languages</Link>.</p>
 
         <div className="grid2" style={{ marginTop: "1.5rem", alignItems: "start" }}>
           <div style={{ display: "grid", gap: "1rem" }}>
@@ -85,7 +87,7 @@ later reads:   GET ${ISSUER}/api/v0/context
           </div>
         </div>
       </main>
-      <Footer />
+      <StaticFooter />
     </>
   );
 }

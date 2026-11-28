@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/developers",
+    "file": "public/social/developers.png",
+    "sha256": "21cff69a52abe6fb9c33bbfa3cad518e50611f92e6341f1ea133fa146b429d3f",
+    "alt": "Protext developer guide \u2014 Add Sign in with Protext"
+  },
+  {
+    "path": "/spec",
+    "file": "public/social/spec.png",
+    "sha256": "71e97a2ced31cc8049144a392ac97b9d0d4c75e8ffd47d06e8a07aeebab70892",
+    "alt": "PROTEXT/0.1 specification \u2014 Sign in with context"
+  }
+]

@@ -1,21 +1,79 @@
+import { publicSEO } from "@/lib/public-seo";
+import { APP_URL } from "@/lib/domain";
 import Link from "next/link";
-import { Footer, Nav } from "@/components/Chrome";
-import ProtextComparisonAndFaq, { PROTEXT_FAQS } from "@/components/ProtextComparisonAndFaq";
-import { getUser } from "@/lib/auth";
+import ProtextComparisonAndAgentSnippet, {
+  PROTEXT_COMPARISON_FAQS,
+} from "@/components/ProtextComparisonAndFaq";
+import { StaticFooter, StaticNav } from "@/components/StaticChrome";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+export const metadata = (() => { const original = publicSEO("/"); return { ...original, openGraph: { ...original.openGraph, videos: [{"url":"https://protext.org/assets/home-motion-20261024.mp4","width":1200,"height":630,"type":"video/mp4"}] } }; })();
 
-const homeFaqJsonLd = {
+const HOME_FAQS = [
+  ...PROTEXT_COMPARISON_FAQS,
+  {
+    question: "What is Protext (PROTEXT/0.1)?",
+    answer:
+      "Protext is an open, MIT-licensed protocol and reference OpenID Connect provider at protext.org for signing into applications with portable, user-owned context—such as identity, work, social links, preferences, and AI memory—released item by item with verifiable provenance.",
+  },
+  {
+    question: "How does Protext work with existing OpenID Connect (OIDC) libraries?",
+    answer:
+      "Protext is a standard profile of OpenID Connect Core and OAuth 2.1 using the authorization code flow with PKCE (S256). Any standard OIDC relying party can point at https://protext.org/.well-known/openid-configuration to receive a standard ID token and userinfo claims, while Protext-aware apps also receive the consented context bundle.",
+  },
+  {
+    question: "How does item-level consent work in Protext?",
+    answer:
+      "Applications request category scopes such as context:identity, context:work, context:link, or context:memory. On the consent screen, the person sees every matching item with its value and source provider and checks or unchecks individual items; memory.* items default to unchecked and nothing is shared by default.",
+  },
+  {
+    question: "What is a provenance receipt in a Protext context bundle?",
+    answer:
+      "Every context item carries a source object containing source.provider, source.imported_at, and optional public source.url and one-line source.evidence. Underlying private transcripts, chats, or files are never placed inside the context bundle.",
+  },
+  {
+    question: "Can developers register an app without creating an account first?",
+    answer:
+      "Yes. Protext supports RFC 7591 dynamic client registration at POST https://protext.org/oidc/register for immediate PKCE public clients, as well as a browser SDK (/sdk.js) and standard server-side OIDC endpoints with RS256 tokens verified via /.well-known/jwks.json.",
+  },
+  {
+    question: "Can I export my vault or self-host a Protext provider?",
+    answer:
+      "Yes. Full vault export is required by the PROTEXT/0.1 specification (§6.4), grants can be revoked at any time via /me/apps or RFC 7009 revocation, and the reference implementation and specification are open-source under the MIT license on GitHub.",
+  },
+];
+
+const HOME_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: PROTEXT_FAQS.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${APP_URL}/#webpage`,
+      url: APP_URL,
+      name: "Protext — Open OIDC Sign-In & Portable Context Vault (MIT)",
+      description:
+        "Official Protext (PROTEXT/0.1) open protocol & vault. Sign in over OpenID Connect with portable identity, work, links & AI memory—consented item by item.",
+      isPartOf: { "@id": `${APP_URL}/#website` },
+      about: { "@id": `${APP_URL}/#software` },
     },
-  })),
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Protext", item: APP_URL },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: HOME_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
 };
 
 const SAMPLE = `{
@@ -37,22 +95,19 @@ const SAMPLE = `{
 }`;
 
 export default async function Home() {
-  const user = await getUser();
   return (
     <>
-      <Nav />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
+      />
+      <StaticNav />
       <main className="wrap">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(homeFaqJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
         <section style={{ padding: "4rem 0 3rem", maxWidth: 780 }}>
-          <div className="eyebrow">An open protocol · PROTEXT/0.1</div>
+          <div className="eyebrow">An open protocol · PROTEXT/0.1 · OpenID Connect + OAuth 2.1 PKCE</div>
           <h1 style={{ marginTop: ".8rem" }}>Sign in with Protext.</h1>
           <p className="lede" style={{ marginTop: "1rem" }}>
-            Every app starts you from zero: who are you, what do you do, what are you looking for. Protext is the sign-in that carries the answers.
+            Every app starts you from zero: who are you, what do you do, what are you looking for. Protext is the open OpenID Connect sign-in that carries the answers.
             Your context lives in a vault you own; an app gets exactly the items you tick, with a receipt for where each one came from.
           </p>
           <form action="/claim" method="get" style={{ display: "flex", gap: ".5rem", marginTop: "1.6rem", maxWidth: 480, flexWrap: "wrap" }}>
@@ -60,22 +115,35 @@ export default async function Home() {
               <span className="mono muted">protext.org/</span>
               <input type="text" name="handle" placeholder="you" autoCapitalize="none" spellCheck={false} aria-label="handle" />
             </div>
-            <button className="btn accent" type="submit">{user ? "Claim another" : "Claim your handle"}</button>
+            <button className="btn accent" type="submit">Claim your handle</button>
           </form>
           <div style={{ display: "flex", gap: "1rem", marginTop: ".9rem", flexWrap: "wrap" }} className="small">
             <Link href="/demo">See it fill a form →</Link>
-            <Link href="/spec">Read the spec →</Link>
+            <Link href="/developers">Developer quickstart →</Link>
+            <Link href="/guides">Implementation guides →</Link>
+            <Link href="/lang">10 languages →</Link>
+            <Link href="/spec">Read PROTEXT/0.1 spec →</Link>
             <a href="https://github.com/FlicLabs/protext">Source, MIT →</a>
           </div>
         </section>
 
+        <section className="card soft" aria-label="Protext quick summary" style={{ marginBottom: "1.5rem" }}>
+          <div className="eyebrow">Quick answer · PROTEXT/0.1</div>
+          <p style={{ margin: ".5rem 0 .4rem", color: "var(--ink)" }}>
+            <b>Protext</b> is a free, MIT-licensed <b>OpenID Connect (OIDC) context protocol</b> and portable personal vault hosted at <code>protext.org</code> (and self-hostable anywhere).
+          </p>
+          <p className="small muted" style={{ margin: 0 }}>
+            Standard OIDC libraries sign users in via <code>/.well-known/openid-configuration</code> using OAuth 2.1 PKCE (<code>S256</code>) and RFC 7591 dynamic registration. Protext-aware apps additionally request typed category scopes (<code>context:identity</code>, <code>context:contact</code>, <code>context:link</code>, <code>context:work</code>, <code>context:interest</code>, <code>context:memory</code>, <code>context:pref</code>) and receive an inline or RS256-signed context bundle containing only the items the person approved.
+          </p>
+        </section>
+
         <section className="grid3" style={{ marginTop: "1rem" }}>
-          <div className="card"><div className="eyebrow">1 · Collect</div><h3 style={{ marginTop: ".4rem" }}>Pull your context in</h3><p className="small muted">From TeamMeet (what you said you're building, on your own mic), your America.co page, the memory your AI already keeps about you, or by typing it. Every item keeps its source.</p></div>
-          <div className="card"><div className="eyebrow">2 · Consent</div><h3 style={{ marginTop: ".4rem" }}>Tick, don't trust</h3><p className="small muted">An app asks for categories. You see each item that would go and untick any of it. The unit of consent is the sentence, not the account.</p></div>
+          <div className="card"><div className="eyebrow">1 · Collect</div><h3 style={{ marginTop: ".4rem" }}>Pull your context in</h3><p className="small muted">From TeamMeet (what you said you&apos;re building, on your own mic), your America.co page, the memory your AI already keeps about you, or by typing it. Every item keeps its source.</p></div>
+          <div className="card"><div className="eyebrow">2 · Consent</div><h3 style={{ marginTop: ".4rem" }}>Tick, don&apos;t trust</h3><p className="small muted">An app asks for categories. You see each item that would go and untick any of it. The unit of consent is the sentence, not the account.</p></div>
           <div className="card"><div className="eyebrow">3 · Carry</div><h3 style={{ marginTop: ".4rem" }}>It works for you</h3><p className="small muted">Forms fill themselves. Profiles are drafted before you arrive. Update your context once and every app you allowed can fetch the new version. Revoke any of them in one click.</p></div>
         </section>
 
-        <ProtextComparisonAndFaq />
+        <ProtextComparisonAndAgentSnippet />
 
         <section className="grid2" style={{ marginTop: "3rem", alignItems: "start" }}>
           <div>
@@ -98,12 +166,29 @@ export default async function Home() {
             <p><b style={{ color: "var(--ink)" }}>You own it.</b> The vault is yours; export is a promise, not a feature request. Run your own provider — the discovery document tells apps where you live.</p>
             <p><b style={{ color: "var(--ink)" }}>Nothing leaves by default.</b> Every item starts private. Consent is item-level and revocable; every read is logged where you can see it.</p>
             <p><b style={{ color: "var(--ink)" }}>Provenance, not transcripts.</b> Items carry <code>source.provider</code> and a URL a verifier can visit. The underlying conversation, meeting or chat is never part of the bundle.</p>
-            <p><b style={{ color: "var(--ink)" }}>Standards, not a new silo.</b> OpenID Connect, OAuth 2.1 with PKCE, RFC 7591 registration, JWKS. If it speaks "Sign in with Google", it speaks Protext.</p>
+            <p><b style={{ color: "var(--ink)" }}>Standards, not a new silo.</b> OpenID Connect, OAuth 2.1 with PKCE, RFC 7591 registration, JWKS. If it speaks &ldquo;Sign in with Google&rdquo;, it speaks Protext.</p>
             <p><b style={{ color: "var(--ink)" }}>Open.</b> MIT-licensed reference implementation, open spec, no token, no chain.</p>
           </div>
         </section>
+
+        <section id="faq" style={{ marginTop: "3.5rem", maxWidth: 780 }}>
+          <div className="eyebrow">FAQ</div>
+          <h2 style={{ marginTop: ".5rem" }}>Frequently asked questions</h2>
+          <div style={{ display: "grid", gap: ".75rem", marginTop: "1.2rem" }}>
+            {HOME_FAQS.map((item) => (
+              <details key={item.question} className="card" style={{ padding: "1rem 1.2rem" }}>
+                <summary style={{ cursor: "pointer", fontWeight: 600, color: "var(--ink)" }}>
+                  {item.question}
+                </summary>
+                <p className="small muted" style={{ margin: ".65rem 0 0", lineHeight: 1.6 }}>
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
-      <Footer />
+      <StaticFooter />
     </>
   );
 }
