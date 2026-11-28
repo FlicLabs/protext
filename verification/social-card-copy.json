@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/developers",
+    "slug": "developers",
+    "eyebrow": "DEVELOPER GUIDE",
+    "title": "Add \u201cSign in with Protext\u201d.",
+    "description": "OpenID Connect. Browser SDK. Item-by-item consent.",
+    "footer": "protext.org/developers"
+  },
+  {
+    "path": "/spec",
+    "slug": "spec",
+    "eyebrow": "OPEN SPECIFICATION",
+    "title": "PROTEXT/0.1",
+    "description": "Sign in with context.",
+    "footer": "protext.org/spec"
+  }
+]

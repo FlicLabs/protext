@@ -4,7 +4,7 @@ import { ClaimForm } from "@/components/Forms";
 import { getUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Claim your handle" };
+export const metadata = { robots: { index: false, follow: false }, title: "Claim your handle" };
 
 export default async function Claim({ searchParams }: { searchParams: Promise<{ handle?: string; next?: string }> }) {
   const q = await searchParams;

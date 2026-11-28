@@ -21,7 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   const { handle } = await params;
   const d = await load(handle.toLowerCase());
   const name = d?.items.find((i) => i.kind === "identity.name")?.value as string | undefined;
-  return { title: d ? `${name ?? "@" + handle}` : "Unclaimed", description: d ? `${name ?? "@" + handle} on Protext — context they chose to make public.` : `protext.org/${handle} is unclaimed.` };
+  const title = d ? `${name ?? "@" + handle}` : "Unclaimed";
+  const description = d ? `${name ?? "@" + handle} on Protext — context they chose to make public.` : `protext.org/${handle} is unclaimed.`;
+  const url = `${ISSUER}/${handle.toLowerCase()}`;
+  const image = { url: "/og.png", width: 1200, height: 630, alt: "Protext — context you choose to make public" };
+  return { title, description, alternates: { canonical: url }, robots: !d || d.items.length === 0 ? { index: false, follow: true } : undefined,
+    openGraph: { title: `${title} · Protext`, description, url, siteName: "Protext", type: "profile", images: [image] },
+    twitter: { card: "summary_large_image", title: `${title} · Protext`, description, images: [image] } };
 }
 
 export default async function Handle({ params }: { params: Promise<{ handle: string }> }) {

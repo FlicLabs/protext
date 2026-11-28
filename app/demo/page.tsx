@@ -6,7 +6,7 @@ import { ISSUER } from "@/lib/domain";
 import { DemoClient } from "./DemoClient";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Try it — a form that fills itself" };
+export const metadata = { robots: { index: false, follow: false }, title: "Try it — a form that fills itself" };
 
 const DEMO_CLIENT_ID = "px_demo";
 

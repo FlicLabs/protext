@@ -1,0 +1,165 @@
+{
+  "originalCommit": "ee1da8c7590514e7223a80c534105b9f14fab730",
+  "files": [
+    {
+      "file": "SPEC.md",
+      "sha256": "776dfc081616aa351411d8cccf7732fbabe893a25699b6c766e1430d3abd8f1c"
+    },
+    {
+      "file": "app/actions.ts",
+      "sha256": "47131cdee9d6d6e30a06fa428530b3a976285c0ae8c3ad0419d67f9e92a4fa6b"
+    },
+    {
+      "file": "app/api/v0/check/route.ts",
+      "sha256": "72721ef00f2342af8e0918b865aec67e5b20be2d353c32e3fc2e74de43794c3b"
+    },
+    {
+      "file": "app/api/v0/context/route.ts",
+      "sha256": "6b87d4e7c61d872eb48d609847316ad7b28116b0f8cbd46b4bd7964eef319a42"
+    },
+    {
+      "file": "app/api/v0/export/route.ts",
+      "sha256": "fb375393664b861be761e9007f9d366ec9d82a804836a5ac4e8241ee5da3148b"
+    },
+    {
+      "file": "app/globals.css",
+      "sha256": "87fcaeffb1411e2d8586fa37c3d75edf22c017b8addbb4dbb9f6a016077a1ef5"
+    },
+    {
+      "file": "app/me/apps/[clientId]/actions.ts",
+      "sha256": "73317f7f9a9ac4f082836d1f2d6f802e84a3b97f8faf601bfa23462b747b56a9"
+    },
+    {
+      "file": "app/me/apps/[clientId]/page.tsx",
+      "sha256": "40dd0442025e1b0018f7b43d72321e2ae6d5fde3f4348e6614b12a79cbdb985f"
+    },
+    {
+      "file": "app/me/apps/page.tsx",
+      "sha256": "3b2c8667fbdc32dd03b57a7c0407ce92c7a589bcc4e8b26aa99cbf30ff8c6bbd"
+    },
+    {
+      "file": "app/me/page.tsx",
+      "sha256": "e9f9348dfccc29f091ee516966fcfc72a3cb8a90a6778ad1bd75e91ba429d956"
+    },
+    {
+      "file": "app/oidc/authorize/actions.ts",
+      "sha256": "9bd2bda4244c1075bbab23af7f52841b7a80a9ba9084b3d66eda93cbe27cb61c"
+    },
+    {
+      "file": "app/oidc/authorize/page.tsx",
+      "sha256": "c8026bee5127a8c28fabd10b9935f6a774cd4abed63fb0fb28eecabbe9133a14"
+    },
+    {
+      "file": "app/oidc/register/route.ts",
+      "sha256": "1f35a9433d869a6a15045f9679884cc635100f424ca1f24def4d7630b4e517d9"
+    },
+    {
+      "file": "app/oidc/revoke/route.ts",
+      "sha256": "581335b9bceda6888e048d6357dc77603d3f6c67e9a5f0d7c21554a0a9609ec0"
+    },
+    {
+      "file": "app/oidc/token/route.ts",
+      "sha256": "14520c4325fa6095858a0b0ea70d3d8a89d560167ae215765004b4ad841c6058"
+    },
+    {
+      "file": "app/oidc/userinfo/route.ts",
+      "sha256": "9c8a243d51cc84d501b13629c9df57ea1d924dc33168b861f7722ea781440789"
+    },
+    {
+      "file": "components/Chrome.tsx",
+      "sha256": "2b54e60d48ef09cde5de9f70eb2831b08c2f12ec239bc0559e0dd7f2f5445844"
+    },
+    {
+      "file": "components/Forms.tsx",
+      "sha256": "19e7be2bc90256fce807742895f15bab34975ca3f9b8010a607a744696b19674"
+    },
+    {
+      "file": "db/index.ts",
+      "sha256": "94f90184a3cfe577ce1a8d4efe24758df2e00783d3853afd6c175b93f8980b76"
+    },
+    {
+      "file": "db/schema.ts",
+      "sha256": "6bef25705b9d5aea9047e3f3b8ae4bf3af229be8ebea9e58581b70240ea37d7b"
+    },
+    {
+      "file": "drizzle/0000_init.sql",
+      "sha256": "a630f00dc6a0353b8e03877e64cb027f0bf797093f43b2982bf36a9fe92befb7"
+    },
+    {
+      "file": "drizzle/meta/0000_snapshot.json",
+      "sha256": "c87806252e68f00256b7e8e3b0184a3a98202868eb178c7fa8363a4c84d82873"
+    },
+    {
+      "file": "drizzle/meta/_journal.json",
+      "sha256": "60204e0cdad7d6acee0debbd30a437c661490d59afd580af53bb34d54a1f56ab"
+    },
+    {
+      "file": "lib/auth.ts",
+      "sha256": "c6f5b6b7892cbf473e07d1ee02b8427d3084e4d6b3ea92af2e540a81e0efd487"
+    },
+    {
+      "file": "lib/context.ts",
+      "sha256": "a99cc99886acbbf63b83f997174a5127c7c75f51372c65ec371548d224b66363"
+    },
+    {
+      "file": "lib/domain.ts",
+      "sha256": "000713821a0fe791290cf96f8e3e41760e8fe7acc84bda789b5b5c30e6ec12f1"
+    },
+    {
+      "file": "lib/handles.ts",
+      "sha256": "8b621ae222278b832759b4186a3db1e82ce50b9cc1eff7f363c03632b419fadd"
+    },
+    {
+      "file": "lib/ids.ts",
+      "sha256": "0d9f0ecf757f7293a8c969ea7eef433064714350a7a781632d94116535e7bea7"
+    },
+    {
+      "file": "lib/importers.ts",
+      "sha256": "a85d7439a002661ea1091a4046961e26ec50a05e8557d590b67983e040b02047"
+    },
+    {
+      "file": "lib/oidc.ts",
+      "sha256": "52df2e899e5eda495102630a75b607b9abea57af30e082c8dff7c91b41bc5f95"
+    },
+    {
+      "file": "next.config.ts",
+      "sha256": "68d53da5af805881ca577d7549e0d31dd01b5b4433b34093c26cbcb22a44724f"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "5ba5de7a3d7a229c8be9514fabb3810c1a7a930e9e304c193f52d62888cd2ea6"
+    },
+    {
+      "file": "public/apple-touch-icon.png",
+      "sha256": "8475b2d48746cee84a6d83bdacfc6653d5d7ba32db61d42338f11262bd09ff3b"
+    },
+    {
+      "file": "public/favicon.ico",
+      "sha256": "98be42abec243d97cdb85f3f2d28b8e8196e36b0be372ed4451fd200085dc49d"
+    },
+    {
+      "file": "public/favicon.png",
+      "sha256": "6f5532f1fe0db53a4726cb43d0672f1f7d20acc970d2708db7750a44da44ecd0"
+    },
+    {
+      "file": "public/og.png",
+      "sha256": "7ef28af6697316d0ca5d77a3abab6352015b14b978c12d8bab9493e734be8875"
+    },
+    {
+      "file": "public/sdk.js",
+      "sha256": "42e31c3b3235d0fbef02e14ad88b6be20c97bc2f483c2a6c59ce8a769e17c929"
+    },
+    {
+      "file": "scripts/keygen.mjs",
+      "sha256": "f880aefad4da1fdea4bf2d5b7c294bd2daf486ee04bfce8ce78e0ef0897aa478"
+    },
+    {
+      "file": "scripts/migrate.mjs",
+      "sha256": "e7fd371884c10863e5e89f56bd1510cf931fe669e491ecad5504a3ea32d840cf"
+    },
+    {
+      "file": "vercel.json",
+      "sha256": "490321863c5253c3a276b8a7ed596dba52749e82ef2ca6f0b6fcb5de65d5c053"
+    }
+  ]
+}
