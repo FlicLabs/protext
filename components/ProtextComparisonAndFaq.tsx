@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ISSUER } from "@/lib/domain";
+import { ProtextScopeBuilder } from "@/components/ProtextInteractiveBlocks";
 
 export const PROTEXT_COMPARISON_FAQS = [
   {
@@ -44,20 +45,6 @@ const COMPARISON_ROWS = [
     license: "Closed-source proprietary SaaS",
   },
 ];
-
-const AGENT_SNIPPET = `# 1. Dynamic client registration (RFC 7591 — no account required)
-curl -X POST ${ISSUER}/oidc/register \\
-  -H 'content-type: application/json' \\
-  -d '{"client_name":"My Coding Agent","redirect_uris":["http://127.0.0.1:8787/cb"]}'
-
-# 2. OIDC Discovery & Scopes (OAuth 2.1 + PKCE)
-# Issuer:    ${ISSUER}
-# Discovery: ${ISSUER}/.well-known/openid-configuration
-# Scopes:    openid profile email context:work context:memory context:pref
-
-# 3. Fetch consented context items (or ?format=jwt verified via /.well-known/jwks.json)
-curl -H "Authorization: Bearer <access_token>" \\
-  ${ISSUER}/api/v0/context`;
 
 export default function ProtextComparisonAndAgentSnippet() {
   return (
@@ -111,14 +98,14 @@ export default function ProtextComparisonAndAgentSnippet() {
           Connect a coding agent or app in three calls
         </h2>
         <p className="muted" style={{ marginTop: ".6rem", maxWidth: 780 }}>
-          Any agent or web app that speaks OpenID Connect can self-register via RFC 7591, prompt the user with item-level checkboxes, and fetch live context from <code>/api/v0/context</code>.
+          Any agent or web app that speaks OpenID Connect can self-register via RFC 7591, prompt the user with item-level checkboxes, and fetch live context from <code>/api/v0/context</code>. Toggle scopes below to generate a ready-to-run cURL or browser SDK snippet.
         </p>
-        <pre style={{ marginTop: ".9rem" }}>{AGENT_SNIPPET}</pre>
+        <ProtextScopeBuilder issuer={ISSUER} />
         <div style={{ display: "flex", gap: "1rem", marginTop: ".8rem", flexWrap: "wrap" }} className="small">
-          <Link href="/developers">Developer docs &amp; browser SDK →</Link>
-          <Link href="/guides/oidc-pkce-integration">OIDC &amp; PKCE integration guide →</Link>
-          <Link href="/spec">PROTEXT/0.1 specification →</Link>
-          <Link href="/demo">Live form-fill demo →</Link>
+          <Link href="/developers" data-vital-event="offer_clicked" data-vital-path="/developers">Developer docs &amp; browser SDK →</Link>
+          <Link href="/guides/oidc-pkce-integration" data-vital-event="offer_clicked" data-vital-path="/guides/oidc-pkce-integration">OIDC &amp; PKCE integration guide →</Link>
+          <Link href="/spec" data-vital-event="offer_clicked" data-vital-path="/spec">PROTEXT/0.1 specification →</Link>
+          <Link href="/demo" data-vital-event="tool_used" data-vital-path="/demo">Live form-fill demo →</Link>
         </div>
       </section>
     </>

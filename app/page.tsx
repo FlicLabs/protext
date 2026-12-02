@@ -4,6 +4,7 @@ import Link from "next/link";
 import ProtextComparisonAndAgentSnippet, {
   PROTEXT_COMPARISON_FAQS,
 } from "@/components/ProtextComparisonAndFaq";
+import { ProtextReleaseUpdatesForm } from "@/components/ProtextInteractiveBlocks";
 import { StaticFooter, StaticNav } from "@/components/StaticChrome";
 
 export const dynamic = "force-static";
@@ -50,9 +51,9 @@ const HOME_JSON_LD = {
       "@type": "WebPage",
       "@id": `${APP_URL}/#webpage`,
       url: APP_URL,
-      name: "Protext — Open OIDC Sign-In & Portable Context Vault (MIT)",
+      name: "Protext — Portable AI Memory & Open OIDC Sign-In Vault (MIT)",
       description:
-        "Official Protext (PROTEXT/0.1) open protocol & vault. Sign in over OpenID Connect with portable identity, work, links & AI memory—consented item by item.",
+        "Carry portable AI memory, identity, work & links across apps with Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with item-level consent & live demo.",
       isPartOf: { "@id": `${APP_URL}/#website` },
       about: { "@id": `${APP_URL}/#software` },
     },
@@ -115,26 +116,31 @@ export default async function Home() {
               <span className="mono muted">protext.org/</span>
               <input type="text" name="handle" placeholder="you" autoCapitalize="none" spellCheck={false} aria-label="handle" />
             </div>
-            <button className="btn accent" type="submit">Claim your handle</button>
+            <button className="btn accent" type="submit" data-vital-event="signup_started" data-vital-path="/claim">Claim your handle</button>
           </form>
           <div style={{ display: "flex", gap: "1rem", marginTop: ".9rem", flexWrap: "wrap" }} className="small">
-            <Link href="/demo">See it fill a form →</Link>
-            <Link href="/developers">Developer quickstart →</Link>
+            <Link href="/demo" data-vital-event="tool_used" data-vital-path="/demo">See it fill a form →</Link>
+            <Link href="/developers" data-vital-event="offer_clicked" data-vital-path="/developers">Developer quickstart →</Link>
             <Link href="/guides">Implementation guides →</Link>
             <Link href="/lang">10 languages →</Link>
-            <Link href="/spec">Read PROTEXT/0.1 spec →</Link>
-            <a href="https://github.com/FlicLabs/protext">Source, MIT →</a>
+            <Link href="/spec" data-vital-event="offer_clicked" data-vital-path="/spec">Read PROTEXT/0.1 spec →</Link>
+            <a href="https://github.com/FlicLabs/protext" data-vital-event="offer_clicked" data-vital-path="/github">Source, MIT →</a>
           </div>
         </section>
 
         <section className="card soft" aria-label="Protext quick summary" style={{ marginBottom: "1.5rem" }}>
-          <div className="eyebrow">Quick answer · PROTEXT/0.1</div>
-          <p style={{ margin: ".5rem 0 .4rem", color: "var(--ink)" }}>
-            <b>Protext</b> is a free, MIT-licensed <b>OpenID Connect (OIDC) context protocol</b> and portable personal vault hosted at <code>protext.org</code> (and self-hostable anywhere).
+          <div className="eyebrow">Direct answer · What is Protext (PROTEXT/0.1)?</div>
+          <p style={{ margin: ".5rem 0 .45rem", color: "var(--ink)" }}>
+            <b>Protext</b> is a free, MIT-licensed <b>OpenID Connect (OIDC) sign-in protocol and portable personal AI memory vault</b> hosted at <code>protext.org</code> (and self-hostable anywhere).
           </p>
-          <p className="small muted" style={{ margin: 0 }}>
+          <p className="small muted" style={{ margin: "0 0 .55rem" }}>
             Standard OIDC libraries sign users in via <code>/.well-known/openid-configuration</code> using OAuth 2.1 PKCE (<code>S256</code>) and RFC 7591 dynamic registration. Protext-aware apps additionally request typed category scopes (<code>context:identity</code>, <code>context:contact</code>, <code>context:link</code>, <code>context:work</code>, <code>context:interest</code>, <code>context:memory</code>, <code>context:pref</code>) and receive an inline or RS256-signed context bundle containing only the items the person approved.
           </p>
+          <ul className="small muted" style={{ margin: 0, paddingLeft: "1.15rem", display: "grid", gap: ".2rem" }}>
+            <li><b style={{ color: "var(--ink)" }}>Pricing &amp; license:</b> Free to use and self-host under the MIT license (no token, no lock-in).</li>
+            <li><b style={{ color: "var(--ink)" }}>Consent unit:</b> Item-by-item checkboxes with provenance receipts (<code>source.provider</code> + public URL).</li>
+            <li><b style={{ color: "var(--ink)" }}>Zero-setup registration:</b> <code>POST /oidc/register</code> (RFC 7591) or drop-in <code>/sdk.js</code> browser script.</li>
+          </ul>
         </section>
 
         <section className="grid3" style={{ marginTop: "1rem" }}>
@@ -152,8 +158,8 @@ export default async function Home() {
             <p className="muted" style={{ marginTop: ".8rem" }}>Standard OpenID Connect on the outside — any OIDC library signs in with Protext today and gets a name and email. Protext-aware apps also get <code>context</code>: typed items with provenance. The quote never travels; the claim does, with a pointer to where it can be checked.</p>
             <p className="muted"><b>Personhood</b> is a slot on the bundle, reserved now and pluggable later — World ID, Human Passport, an EU wallet — so a proof of being a person rides with your context instead of being one more login.</p>
             <div style={{ marginTop: "1rem", display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
-              <Link href="/developers" className="btn">Add the button to your app</Link>
-              <Link href="/spec" className="btn ghost">Specification</Link>
+              <Link href="/developers" className="btn" data-vital-event="offer_clicked" data-vital-path="/developers">Add the button to your app</Link>
+              <Link href="/spec" className="btn ghost" data-vital-event="offer_clicked" data-vital-path="/spec">Specification</Link>
             </div>
           </div>
           <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontSize: ".74rem" }}>{SAMPLE}</pre>
@@ -187,6 +193,8 @@ export default async function Home() {
             ))}
           </div>
         </section>
+
+        <ProtextReleaseUpdatesForm />
       </main>
       <StaticFooter />
     </>

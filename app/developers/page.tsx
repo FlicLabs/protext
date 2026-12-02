@@ -68,7 +68,7 @@ later reads:   GET ${ISSUER}/api/v0/context
           <div style={{ display: "grid", gap: "1rem" }}>
             <div className="card">
               <div className="eyebrow" style={{ marginBottom: ".6rem" }}>Register an app</div>
-              {user ? <RegisterClientForm /> : <p className="small muted" style={{ margin: 0 }}><Link href="/login?next=/developers">Log in</Link> or <Link href="/claim">claim a handle</Link> to register apps under your account — or use the curl above.</p>}
+              {user ? <RegisterClientForm /> : <p className="small muted" style={{ margin: 0 }}><Link href="/login?next=/developers" data-vital-event="signup_started" data-vital-path="/login">Log in</Link> or <Link href="/claim" data-vital-event="signup_started" data-vital-path="/claim">claim a handle</Link> to register apps under your account — or use the curl above.</p>}
             </div>
             {mine.length > 0 && (
               <div className="card">
