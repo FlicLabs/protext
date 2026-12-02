@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import "./published-fonts.css";
 import "./globals.css";
 import { APP_URL } from "@/lib/domain";
+import { VitalAnalytics } from "@/components/VitalAnalytics";
 
 const sans = { variable: "__variable_f367f3" };
 const mono = { variable: "__variable_747d7b" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: { default: "Protext — Open OIDC Sign-In & Portable Context Vault (MIT)", template: "%s · Protext" },
-  description: "Official Protext (PROTEXT/0.1) open protocol & vault. Sign in over OpenID Connect with portable identity, work, links & AI memory—consented item by item.",
+  title: { default: "Protext — Portable AI Memory & Open OIDC Sign-In Vault (MIT)", template: "%s · Protext" },
+  description: "Carry portable AI memory, identity, work & links across apps with Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with item-level consent & live demo.",
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   openGraph: { siteName: "Protext", type: "website", images: ["/og.png"], 
   videos: [{"url":"https://protext.org/assets/home-motion-20261024.mp4","width":1200,"height":630,"type":"video/mp4"}],
@@ -79,9 +80,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <script src="https://rsio.org/vital.js" defer />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <VitalAnalytics />
+      </body>
     </html>
   );
 }
