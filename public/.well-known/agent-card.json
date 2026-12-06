@@ -1,0 +1,25 @@
+{
+  "name": "Protext",
+  "description": "Open protocol (PROTEXT/0.1) and MIT reference OpenID Connect vault for portable AI memory, identity, work, and links with item-level consent.",
+  "url": "https://protext.org",
+  "version": "0.1.0",
+  "documentationUrl": "https://protext.org/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "skills": [
+    {
+      "id": "protocol-spec",
+      "name": "PROTEXT/0.1 Specification",
+      "description": "Retrieve PROTEXT/0.1 open context bundle schema and MIT reference spec."
+    },
+    {
+      "id": "oidc-discovery",
+      "name": "OIDC & Context Discovery",
+      "description": "Inspect OAuth 2.1 + PKCE authorization, token, JWKS, and context endpoints."
+    }
+  ]
+}

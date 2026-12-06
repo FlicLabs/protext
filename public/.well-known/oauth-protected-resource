@@ -1,0 +1,6 @@
+{
+  "resource": "https://protext.org/api/v0/context",
+  "authorization_servers": ["https://protext.org"],
+  "bearer_methods_supported": ["header"],
+  "resource_documentation": "https://protext.org/auth.md"
+}

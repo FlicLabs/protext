@@ -1,0 +1,21 @@
+{
+  "serverInfo": {
+    "name": "protext-mcp",
+    "version": "0.1.0",
+    "description": "Protext (PROTEXT/0.1) public MCP server for open OIDC portable AI memory discovery."
+  },
+  "protocolVersion": "2025-03-26",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://protext.org/api/mcp"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "authentication": {
+    "type": "oauth2",
+    "documentation": "https://protext.org/auth.md"
+  }
+}

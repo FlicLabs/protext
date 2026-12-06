@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://protext.org/api/mcp",
+      "service-desc": [
+        {
+          "href": "https://protext.org/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://protext.org/spec",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://protext.org/api/mcp",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
