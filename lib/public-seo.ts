@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { APP_URL } from "./domain";
 
 export const PUBLIC_PAGES = [
-  { path: "/", title: "Protext — Portable AI Memory & Open OIDC Sign-In Vault (MIT)", description: "Carry portable AI memory, identity, work & links across apps with Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with item-level consent & live demo.", image: "/og.png", alt: "Sign in with Protext — the open protocol for context you own" },
+  { path: "/", title: "Protext: Portable AI Memory & Open OIDC Sign-In Vault", description: "Carry portable AI memory, identity & work across apps via Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with consent & live demo.", image: "/og.png", alt: "Sign in with Protext — the open protocol for context you own" },
   { path: "/developers", title: "Developers — Add Sign in with Protext (OIDC, PKCE & SDK)", description: "Integrate Sign in with Protext in minutes via OpenID Connect, OAuth 2.1 PKCE, RFC 7591 dynamic registration, or /sdk.js. Request consented context scopes.", image: "/social/developers.png", alt: "Protext developer guide — Add Sign in with Protext" },
   { path: "/spec", title: "PROTEXT/0.1 Specification — Open OIDC Context Protocol", description: "Read the PROTEXT/0.1 open specification: OIDC discovery, OAuth 2.1 PKCE, typed context scopes, provenance receipts, and portable MIT context vaults.", image: "/social/spec.png", alt: "PROTEXT/0.1 specification — Sign in with context" },
 ] as const;
