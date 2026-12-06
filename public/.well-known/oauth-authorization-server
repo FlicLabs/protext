@@ -1,0 +1,12 @@
+{
+  "issuer": "https://protext.org",
+  "authorization_endpoint": "https://protext.org/oidc/authorize",
+  "token_endpoint": "https://protext.org/oidc/token",
+  "registration_endpoint": "https://protext.org/oidc/register",
+  "revocation_endpoint": "https://protext.org/oidc/revoke",
+  "jwks_uri": "https://protext.org/.well-known/jwks.json",
+  "response_types_supported": ["code"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "code_challenge_methods_supported": ["S256"],
+  "service_documentation": "https://protext.org/spec"
+}
