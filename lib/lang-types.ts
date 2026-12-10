@@ -119,10 +119,14 @@ export type LocalePack = {
   hubEyebrow: string;
   hubTitle: string;
   hubMetaTitle: string;
+  /** Optional absolute <title> (no " · Protext" suffix) tuned for the brand query "protext". */
+  hubSeoTitle?: string;
   hubDescription: string;
   hubLead: string;
   hubQuickAnswerLead: string;
   hubQuickAnswerDetail: string;
+  /** Optional above-the-fold CTA label linking to the live /demo. */
+  hubDemoCta?: string;
   hubTableTitle: string;
   hubTable: LocaleTable;
   hubFaqs: LocaleFaq[];

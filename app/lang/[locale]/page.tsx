@@ -27,7 +27,7 @@ export async function generateMetadata({
   const pack = getLocalePack(locale);
   if (!pack) return {};
   const url = `${APP_URL}/lang/${pack.code}`;
-  const fullTitle = `${pack.hubMetaTitle} · Protext`;
+  const fullTitle = pack.hubSeoTitle ?? `${pack.hubMetaTitle} · Protext`;
   const image = {
     url: "/social/spec.png",
     width: 1200,
@@ -35,7 +35,7 @@ export async function generateMetadata({
     alt: "PROTEXT/0.1 specification — Sign in with context",
   };
   return {
-    title: pack.hubMetaTitle,
+    title: pack.hubSeoTitle ? { absolute: pack.hubSeoTitle } : pack.hubMetaTitle,
     description: pack.hubDescription,
     alternates: buildHubAlternates(`/lang/${pack.code}`),
     openGraph: {
@@ -127,7 +127,10 @@ export default async function LocaleHubPage({
           </p>
           <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: "1.2rem" }}>
             <Link href="/spec" className="btn">{pack.ui.specLink}</Link>
-            <Link href="/developers" className="btn accent">{pack.ui.developersLink}</Link>
+            {pack.hubDemoCta ? (
+              <Link href="/demo" className="btn accent">{pack.hubDemoCta}</Link>
+            ) : null}
+            <Link href="/developers" className={pack.hubDemoCta ? "btn ghost" : "btn accent"}>{pack.ui.developersLink}</Link>
             <Link href="/guides" className="btn ghost">{pack.ui.guidesEn}</Link>
           </div>
         </section>

@@ -5,16 +5,18 @@ export const HI_PACK: LocalePack = {
   nativeName: "हिन्दी",
   englishName: "Hindi",
   hubEyebrow: "PROTEXT/0.1 · हिन्दी डेवलपर हब",
-  hubTitle: "Protext हिन्दी में — OpenID Connect के साथ पोर्टेबल कॉन्टेक्स्ट साइन-इन",
+  hubTitle: "Protext: अपने कॉन्टेक्स्ट के साथ साइन-इन करें — आपकी सहमति से",
   hubMetaTitle: "Protext हिन्दी में — ओपन OIDC कॉन्टेक्स्ट प्रोटोकॉल (PROTEXT/0.1)",
+  hubSeoTitle: "Protext: अपने कॉन्टेक्स्ट के साथ साइन-इन का ओपन प्रोटोकॉल",
   hubDescription:
-    "PROTEXT/0.1 के लिए हिन्दी तकनीकी गाइड: OpenID Connect Core और OAuth 2.1 PKCE (S256), context:* स्कोप, ब्राउज़र SDK (/sdk.js), RFC 7591 पंजीकरण और MIT सेल्फ-होस्टिंग।",
+    "Protext एक ओपन MIT प्रोटोकॉल है जो OpenID Connect पर बना है: अपने कॉन्टेक्स्ट के साथ साइन-इन करें और हर आइटम पर खुद तय करें कि क्या साझा हो। स्पेक देखें।",
   hubLead:
-    "PROTEXT/0.1 एक ओपन, MIT-लाइसेंस प्राप्त प्रोटोकॉल है जो OpenID Connect Core और OAuth 2.1 PKCE को बढ़ाता है ताकि उपयोगकर्ता अपने मालिकाना कॉन्टेक्स्ट बंडल को आइटम-दर-आइटम सहमति और स्रोत प्रमाण के साथ किसी भी ऐप में ले जा सकें।",
+    "Protext एक ओपन, MIT-लाइसेंस प्रोटोकॉल (PROTEXT/0.1) है जो OpenID Connect पर बना है। कोई भी OIDC ऐप आपको नाम और ईमेल से साइन-इन करा सकता है; Protext-सक्षम ऐप को केवल वही कॉन्टेक्स्ट आइटम मिलते हैं जिन्हें आप चुनते हैं, हर आइटम के स्रोत के साथ।",
   hubQuickAnswerLead:
     "कोई भी मानक OpenID Connect लाइब्रेरी https://protext.org/.well-known/openid-configuration से तुरंत साइन-इन कर सकती है, जबकि Protext-सक्षम ऐप्स को स्वीकृत context बंडल और RS256-हस्ताक्षरित context_token भी मिलता है।",
   hubQuickAnswerDetail:
     "वॉल्ट का हर आइटम डिफ़ॉल्ट रूप से निजी रहता है, उपयोगकर्ता सहमति स्क्रीन पर एक-एक आइटम चुनता है (memory.* डिफ़ॉल्ट रूप से अनचेक रहता है), एक क्लिक में एक्सेस रद्द कर सकता है और GET /api/v0/export से पूरा वॉल्ट एक्सपोर्ट कर सकता है।",
+  hubDemoCta: "लाइव डेमो आज़माएँ",
   hubTableTitle: "PROTEXT/0.1 तकनीकी सारांश",
   hubTable: {
     headers: ["घटक", "एंडपॉइंट / मानक", "SPEC.md विवरण"],

@@ -5,16 +5,18 @@ export const ES_PACK: LocalePack = {
   nativeName: "Español",
   englishName: "Spanish",
   hubEyebrow: "PROTEXT/0.1 · Centro para desarrolladores en español",
-  hubTitle: "Protext en Español — Inicia sesión con contexto sobre OpenID Connect",
+  hubTitle: "Protext: inicia sesión con el contexto que tú controlas",
   hubMetaTitle: "Protext en Español — Protocolo OIDC de Contexto (PROTEXT/0.1)",
+  hubSeoTitle: "Protext: inicia sesión con tu contexto vía OpenID Connect",
   hubDescription:
-    "Guía técnica en español de PROTEXT/0.1: inicio de sesión OpenID Connect con OAuth 2.1 PKCE (S256), ámbitos context:*, SDK /sdk.js, registro RFC 7591 y autoalojamiento MIT.",
+    "Protext es un protocolo abierto (MIT) sobre OpenID Connect: inicia sesión llevando tu contexto y decide qué compartir, elemento por elemento. Lee la spec.",
   hubLead:
-    "PROTEXT/0.1 es un protocolo abierto con licencia MIT basado en OpenID Connect Core y OAuth 2.1 PKCE que permite iniciar sesión llevando un paquete de contexto propio con consentimiento elemento por elemento y trazabilidad de origen.",
+    "Protext es un protocolo abierto (PROTEXT/0.1, licencia MIT) basado en OpenID Connect. Cualquier app OIDC te autentica con nombre y email; una app compatible con Protext recibe además solo los elementos de contexto que tú marques, cada uno con su origen.",
   hubQuickAnswerLead:
     "Cualquier librería estándar de OpenID Connect puede autenticar usuarios en https://protext.org/.well-known/openid-configuration, y las aplicaciones compatibles con Protext reciben además el paquete context tipado y firmado con RS256.",
   hubQuickAnswerDetail:
     "El usuario mantiene sus datos privados por defecto en su bóveda, marca o desmarca cada elemento en la pantalla de consentimiento (con memory.* desmarcado por defecto), puede revocar accesos en un clic y exportar toda su bóveda en /api/v0/export.",
+  hubDemoCta: "Probar la demo en vivo",
   hubTableTitle: "Resumen técnico de PROTEXT/0.1",
   hubTable: {
     headers: ["Componente", "Endpoint / Valor", "Detalle según SPEC.md"],
