@@ -1,6 +1,8 @@
 import { publicSEO } from "@/lib/public-seo";
 import { APP_URL } from "@/lib/domain";
+import { PROTEXT_PLANS } from "@/lib/checkout";
 import Link from "next/link";
+import { ProtextCheckoutButton } from "@/components/ProtextCheckoutButton";
 import ProtextComparisonAndAgentSnippet, {
   PROTEXT_COMPARISON_FAQS,
 } from "@/components/ProtextComparisonAndFaq";
@@ -118,6 +120,55 @@ export default async function Home() {
             </div>
             <button className="btn accent" type="submit" data-vital-event="signup_started" data-vital-path="/claim">Claim your handle</button>
           </form>
+          <div
+            className="card"
+            aria-label="Managed Pro and Team upgrade options"
+            style={{
+              marginTop: "1.15rem",
+              padding: ".95rem 1.05rem",
+              background: "var(--bg-2)",
+              borderColor: "var(--line)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: ".45rem 1rem",
+              }}
+            >
+              <span className="eyebrow" style={{ color: "var(--ink-2)" }}>
+                Managed Hosting · Instant Stripe Checkout
+              </span>
+              <Link
+                href="/pricing"
+                className="small"
+                style={{ fontWeight: 600 }}
+                data-vital-event="offer_clicked"
+                data-vital-path="/pricing"
+              >
+                Compare all plans →
+              </Link>
+            </div>
+            <p className="small muted" style={{ margin: ".35rem 0 .7rem" }}>
+              Self-host PROTEXT/0.1 free under MIT, or skip ops with a managed cloud vault on{" "}
+              <code>protext.org</code>:
+            </p>
+            <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
+              {PROTEXT_PLANS.map((plan) => (
+                <ProtextCheckoutButton
+                  key={plan.id}
+                  plan={plan}
+                  placement="home_hero_strip"
+                  accent={Boolean(plan.badge)}
+                  compact
+                  fullWidth={false}
+                />
+              ))}
+            </div>
+          </div>
           <div style={{ display: "flex", gap: "1rem", marginTop: ".9rem", flexWrap: "wrap" }} className="small">
             <Link href="/demo" data-vital-event="tool_used" data-vital-path="/demo">See it fill a form →</Link>
             <Link href="/developers" data-vital-event="offer_clicked" data-vital-path="/developers">Developer quickstart →</Link>
@@ -137,7 +188,7 @@ export default async function Home() {
             Standard OIDC libraries sign users in via <code>/.well-known/openid-configuration</code> using OAuth 2.1 PKCE (<code>S256</code>) and RFC 7591 dynamic registration. Protext-aware apps additionally request typed category scopes (<code>context:identity</code>, <code>context:contact</code>, <code>context:link</code>, <code>context:work</code>, <code>context:interest</code>, <code>context:memory</code>, <code>context:pref</code>) and receive an inline or RS256-signed context bundle containing only the items the person approved.
           </p>
           <ul className="small muted" style={{ margin: 0, paddingLeft: "1.15rem", display: "grid", gap: ".2rem" }}>
-            <li><b style={{ color: "var(--ink)" }}>Pricing &amp; license:</b> Free to use and self-host under the MIT license (no token, no lock-in).</li>
+            <li><b style={{ color: "var(--ink)" }}>Pricing &amp; license:</b> Free to use and self-host under the MIT license (no token, no lock-in), with optional Hosted Pro ($9/mo or $79/yr) and Developer &amp; Team ($49/mo) managed plans.</li>
             <li><b style={{ color: "var(--ink)" }}>Consent unit:</b> Item-by-item checkboxes with provenance receipts (<code>source.provider</code> + public URL).</li>
             <li><b style={{ color: "var(--ink)" }}>Zero-setup registration:</b> <code>POST /oidc/register</code> (RFC 7591) or drop-in <code>/sdk.js</code> browser script.</li>
           </ul>
@@ -147,6 +198,129 @@ export default async function Home() {
           <div className="card"><div className="eyebrow">1 · Collect</div><h3 style={{ marginTop: ".4rem" }}>Pull your context in</h3><p className="small muted">From TeamMeet (what you said you&apos;re building, on your own mic), your America.co page, the memory your AI already keeps about you, or by typing it. Every item keeps its source.</p></div>
           <div className="card"><div className="eyebrow">2 · Consent</div><h3 style={{ marginTop: ".4rem" }}>Tick, don&apos;t trust</h3><p className="small muted">An app asks for categories. You see each item that would go and untick any of it. The unit of consent is the sentence, not the account.</p></div>
           <div className="card"><div className="eyebrow">3 · Carry</div><h3 style={{ marginTop: ".4rem" }}>It works for you</h3><p className="small muted">Forms fill themselves. Profiles are drafted before you arrive. Update your context once and every app you allowed can fetch the new version. Revoke any of them in one click.</p></div>
+        </section>
+
+        <section id="pricing" aria-labelledby="home-pricing-heading" style={{ marginTop: "3rem" }}>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              gap: ".75rem 1rem",
+              marginBottom: "1.1rem",
+            }}
+          >
+            <div style={{ maxWidth: 720 }}>
+              <div className="eyebrow">Open Protocol · Managed Hosting · Stripe Checkout</div>
+              <h2 id="home-pricing-heading" style={{ marginTop: ".45rem" }}>
+                Free open protocol. Simple managed plans.
+              </h2>
+              <p className="small muted" style={{ margin: ".45rem 0 0" }}>
+                The PROTEXT/0.1 specification and reference OIDC server are MIT-licensed and free to
+                self-host forever. Choose a managed plan below when you want zero-ops cloud hosting on{" "}
+                <code>protext.org</code> or verified Relying-Party app limits for production AI tools.
+              </p>
+            </div>
+            <Link
+              href="/pricing"
+              className="btn ghost sm"
+              data-vital-event="offer_clicked"
+              data-vital-path="/pricing"
+            >
+              Full plan details →
+            </Link>
+          </div>
+
+          <div className="grid3" style={{ alignItems: "stretch" }}>
+            {PROTEXT_PLANS.map((plan) => (
+              <div
+                key={plan.id}
+                className="card"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "1rem",
+                  borderColor: plan.badge ? "var(--accent)" : "var(--line)",
+                }}
+              >
+                <div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: ".5rem",
+                      marginBottom: ".45rem",
+                    }}
+                  >
+                    <h3 style={{ fontSize: "1.08rem" }}>{plan.name}</h3>
+                    {plan.badge ? (
+                      <span
+                        className="pill"
+                        style={{
+                          borderColor: "var(--accent)",
+                          color: "var(--accent)",
+                          fontWeight: 700,
+                        }}
+                      >
+                        {plan.badge}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <div style={{ display: "flex", alignItems: "baseline", gap: ".35rem" }}>
+                    <span style={{ fontSize: "2rem", fontWeight: 700, letterSpacing: "-.03em" }}>
+                      {plan.priceDisplay}
+                    </span>
+                    <span className="small muted">{plan.cadence}</span>
+                  </div>
+                  {plan.sublabel ? (
+                    <p className="small" style={{ color: "var(--accent)", margin: ".2rem 0 0" }}>
+                      {plan.sublabel}
+                    </p>
+                  ) : null}
+
+                  <p className="small" style={{ color: "var(--ink-2)", marginTop: ".65rem" }}>
+                    {plan.summary}
+                  </p>
+
+                  <ul
+                    style={{
+                      listStyle: "none",
+                      padding: 0,
+                      margin: ".85rem 0 0",
+                      display: "grid",
+                      gap: ".4rem",
+                      fontSize: ".84rem",
+                      color: "var(--ink-2)",
+                    }}
+                  >
+                    {plan.features.map((feat) => (
+                      <li key={feat} style={{ display: "flex", gap: ".45rem", alignItems: "start" }}>
+                        <span style={{ color: "var(--ok)", fontWeight: 700 }} aria-hidden="true">
+                          ✓
+                        </span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <ProtextCheckoutButton
+                    plan={plan}
+                    placement="home_pricing_band"
+                    accent={Boolean(plan.badge)}
+                  />
+                  <p className="hint" style={{ marginTop: ".45rem", textAlign: "center" }}>
+                    {plan.billingNote}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         <ProtextComparisonAndAgentSnippet />
