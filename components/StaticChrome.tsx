@@ -12,6 +12,7 @@ export function StaticNav() {
         <div className="links">
           <Link href="/spec" data-vital-event="offer_clicked" data-vital-path="/spec">Spec</Link>
           <Link href="/developers" data-vital-event="offer_clicked" data-vital-path="/developers">Developers</Link>
+          <Link href="/pricing" data-vital-event="offer_clicked" data-vital-path="/pricing">Pricing</Link>
           <Link href="/guides">Guides</Link>
           <Link href="/lang">Languages</Link>
           <Link href="/demo" data-vital-event="tool_used" data-vital-path="/demo">Try it</Link>
@@ -30,6 +31,7 @@ export function StaticFooter() {
         <span className="wordmark" style={{ color: "var(--ink)" }}><i /> PROTEXT/0.1</span>
         <Link href="/spec" data-vital-event="offer_clicked" data-vital-path="/spec">Specification</Link>
         <Link href="/developers" data-vital-event="offer_clicked" data-vital-path="/developers">Developers</Link>
+        <Link href="/pricing" data-vital-event="offer_clicked" data-vital-path="/pricing">Pricing</Link>
         <Link href="/guides">Guides</Link>
         <Link href="/lang">Languages</Link>
         <Link href="/lead" data-vital-event="offer_clicked" data-vital-path="/lead">Lead Protext</Link>
