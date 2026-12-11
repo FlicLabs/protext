@@ -32,6 +32,7 @@ export function StaticFooter() {
         <Link href="/developers" data-vital-event="offer_clicked" data-vital-path="/developers">Developers</Link>
         <Link href="/guides">Guides</Link>
         <Link href="/lang">Languages</Link>
+        <Link href="/lead" data-vital-event="offer_clicked" data-vital-path="/lead">Lead Protext</Link>
         <a href="/.well-known/openid-configuration">OpenID discovery</a>
         <a href="/.well-known/protext.json">protext.json</a>
         <a href="https://github.com/FlicLabs/protext" data-vital-event="offer_clicked" data-vital-path="/github">Source (MIT)</a>

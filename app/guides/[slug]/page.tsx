@@ -192,8 +192,9 @@ export default async function GuideDetailPage({
               </p>
             </div>
             <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
-              <Link href="/spec" className="btn">Read PROTEXT/0.1 Spec</Link>
-              <Link href="/developers" className="btn accent">Developer Quickstart</Link>
+              <Link href="/spec" className="btn" data-vital-event="offer_clicked" data-vital-path="/spec">Read PROTEXT/0.1 Spec</Link>
+              <Link href="/developers" className="btn accent" data-vital-event="offer_clicked" data-vital-path="/developers">Developer Quickstart</Link>
+              <Link href="/lead" className="btn ghost" data-vital-event="offer_clicked" data-vital-path="/lead">Lead Protext</Link>
               <Link href="/lang" className="btn ghost">10 Languages</Link>
             </div>
           </section>

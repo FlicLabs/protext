@@ -33,6 +33,7 @@ Protext lets people carry portable, typed context—identity, contact, links, wo
 - [Home](https://protext.org/): Overview of Protext (PROTEXT/0.1), quick answer, sample context bundle, protocol principles, and FAQ.
 - [PROTEXT/0.1 Specification](https://protext.org/spec): Complete open specification (\`SPEC.md\`) covering items, categories, scopes, bundles, authorization code + PKCE flow, provenance, export, and provider discovery.
 - [Developers Guide](https://protext.org/developers): Copy-paste integration using standard OIDC libraries, RFC 7591 curl registration, or the zero-secret browser SDK (\`/sdk.js\`).
+- [Lead & Steward Protext (/lead)](https://protext.org/lead): Founding steward brief for advancing PROTEXT/0.1 through RSIO Vision (https://rsio.org/vision#join) and Persist Co-Foundathon (https://persist.org/apply-to-cofoundathon).
 
 ## Technical Implementation Guides (/guides)
 
@@ -63,7 +64,7 @@ Protext lets people carry portable, typed context—identity, contact, links, wo
 
 ## Sitemaps & Crawling
 
-- [Sitemap](https://protext.org/sitemap.xml): XML sitemap of all 59 public Protext documentation, guide, and localized hub pages.
+- [Sitemap](https://protext.org/sitemap.xml): XML sitemap of all 60 public Protext documentation, guide, steward, and localized hub pages.
 - [Robots.txt](https://protext.org/robots.txt): Crawler rules (public marketing, spec, guides, localized hubs, and developer pages are open; private \`/me\`, \`/oidc/\`, \`/api/\`, and \`/logout\` endpoints are disallowed).
 
 ## Optional
