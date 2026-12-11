@@ -10,7 +10,6 @@ export async function Nav() {
         <div className="links">
           <Link href="/spec">Spec</Link>
           <Link href="/developers">Developers</Link>
-          <Link href="/pricing">Pricing</Link>
           <Link href="/demo">Try it</Link>
           {user ? (
             <>
@@ -37,7 +36,6 @@ export function Footer() {
       <footer className="footer">
         <span className="wordmark" style={{ color: "var(--ink)" }}><i /> PROTEXT/0.1</span>
         <Link href="/spec">Specification</Link>
-        <Link href="/pricing">Pricing</Link>
         <a href="/.well-known/openid-configuration">OpenID discovery</a>
         <a href="/.well-known/protext.json">protext.json</a>
         <a href="https://github.com/FlicLabs/protext">Source (MIT)</a>
