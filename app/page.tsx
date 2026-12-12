@@ -110,9 +110,33 @@ export default async function Home() {
           <div className="eyebrow">An open protocol · PROTEXT/0.1 · OpenID Connect + OAuth 2.1 PKCE</div>
           <h1 style={{ marginTop: ".8rem" }}>Sign in with Protext.</h1>
           <p className="lede" style={{ marginTop: "1rem" }}>
-            Every app starts you from zero: who are you, what do you do, what are you looking for. Protext is the open OpenID Connect sign-in that carries the answers.
-            Your context lives in a vault you own; an app gets exactly the items you tick, with a receipt for where each one came from.
+            <strong>What is Protext?</strong> Protext (<code>PROTEXT/0.1</code>) is the free, MIT-licensed OpenID Connect vault that carries your portable AI memory, identity, work profile, and links across apps. Your context lives in a vault you own; every app receives only the items you tick, with a verifiable source receipt for each one.
           </p>
+          <div
+            aria-label="Protext verified quick facts"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: ".5rem 1rem",
+              marginTop: "1rem",
+              padding: ".65rem .9rem",
+              borderRadius: "10px",
+              background: "var(--bg-2)",
+              border: "1px solid var(--line)",
+              fontSize: ".86rem",
+            }}
+          >
+            <span><strong>Free MIT</strong> self-hostable OIDC + PKCE</span>
+            <span className="muted" aria-hidden="true">·</span>
+            <span><strong>Item-level consent</strong> + source receipts</span>
+            <span className="muted" aria-hidden="true">·</span>
+            <Link href="/demo" data-vital-event="tool_used" data-vital-path="/demo" style={{ fontWeight: 600 }}>Try live demo →</Link>
+            <span className="muted" aria-hidden="true">·</span>
+            <Link href="/pricing" data-vital-event="offer_clicked" data-vital-path="/pricing" style={{ fontWeight: 600 }}>Managed cloud ($9/mo) →</Link>
+            <span className="muted" aria-hidden="true">·</span>
+            <Link href="/lead" data-vital-event="operator_applied" data-vital-path="/lead" style={{ fontWeight: 600 }}>Lead Protext →</Link>
+          </div>
           <form action="/claim" method="get" style={{ display: "flex", gap: ".5rem", marginTop: "1.6rem", maxWidth: 480, flexWrap: "wrap" }}>
             <div style={{ display: "flex", alignItems: "center", gap: ".4rem", flex: 1, minWidth: 240 }}>
               <span className="mono muted">protext.org/</span>
