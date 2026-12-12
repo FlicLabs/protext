@@ -7,6 +7,7 @@ import ProtextComparisonAndAgentSnippet, {
   PROTEXT_COMPARISON_FAQS,
 } from "@/components/ProtextComparisonAndFaq";
 import { ProtextReleaseUpdatesForm } from "@/components/ProtextInteractiveBlocks";
+import { StickyOfferBar } from "@/components/StickyOfferBar";
 import { StaticFooter, StaticNav } from "@/components/StaticChrome";
 
 export const dynamic = "force-static";
@@ -395,6 +396,7 @@ export default async function Home() {
         <ProtextReleaseUpdatesForm />
       </main>
       <StaticFooter />
+      <StickyOfferBar />
     </>
   );
 }

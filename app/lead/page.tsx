@@ -87,7 +87,7 @@ export default function LeadProtextPage() {
               href="https://rsio.org/vision#join"
               rel="noopener noreferrer"
               className="btn accent"
-              data-vital-event="offer_clicked"
+              data-vital-event="operator_applied"
               data-vital-path="https://rsio.org/vision#join"
             >
               Apply via RSIO Vision →
@@ -96,7 +96,7 @@ export default function LeadProtextPage() {
               href="https://persist.org/apply-to-cofoundathon"
               rel="noopener noreferrer"
               className="btn"
-              data-vital-event="offer_clicked"
+              data-vital-event="operator_applied"
               data-vital-path="https://persist.org/apply-to-cofoundathon"
             >
               Apply to Persist Co-Foundathon ↗
