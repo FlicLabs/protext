@@ -1,0 +1,17 @@
+{
+  "name": "protext",
+  "owner": {
+    "name": "FlicLabs",
+    "email": "hello@protext.org"
+  },
+  "metadata": {
+    "description": "Official Protext Cursor plugin marketplace: PROTEXT/0.1 open OIDC portable AI memory MCP: protocol spec, OAuth 2.1 PKCE discovery & docs."
+  },
+  "plugins": [
+    {
+      "name": "protext",
+      "source": ".",
+      "description": "Protext (PROTEXT/0.1) public Streamable HTTP MCP server for open OpenID Connect (OAuth 2.1 + PKCE, RFC 7591) portable AI memory and item-level consented user context discovery."
+    }
+  ]
+}

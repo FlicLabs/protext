@@ -1,0 +1,26 @@
+{
+  "name": "protext",
+  "version": "0.1.0",
+  "description": "Protext (PROTEXT/0.1) public Streamable HTTP MCP server for open OpenID Connect (OAuth 2.1 + PKCE, RFC 7591) portable AI memory and item-level consented user context discovery.",
+  "author": {
+    "name": "Protext",
+    "email": "hello@protext.org",
+    "url": "https://protext.org"
+  },
+  "homepage": "https://protext.org",
+  "repository": "https://github.com/FlicLabs/protext",
+  "privacyPolicyUrl": "https://protext.org/privacy",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "protext",
+    "oidc",
+    "openid-connect",
+    "oauth2",
+    "pkce",
+    "ai-memory",
+    "portable-identity",
+    "streamable-http"
+  ]
+}

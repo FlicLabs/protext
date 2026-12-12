@@ -1,0 +1,48 @@
+{
+  "name": "protext",
+  "version": "0.1.0",
+  "description": "Protext (PROTEXT/0.1) public Streamable HTTP MCP server for open OpenID Connect (OAuth 2.1 + PKCE, RFC 7591) portable AI memory and item-level consented user context discovery.",
+  "author": {
+    "name": "Protext",
+    "url": "https://protext.org"
+  },
+  "homepage": "https://protext.org",
+  "repository": "https://github.com/FlicLabs/protext",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "protext",
+    "oidc",
+    "openid-connect",
+    "oauth2",
+    "pkce",
+    "ai-memory",
+    "portable-identity",
+    "streamable-http"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Protext",
+    "shortDescription": "OpenID Connect portable AI memory & context vault MCP",
+    "longDescription": "Protext (PROTEXT/0.1) public Streamable HTTP MCP server for open OpenID Connect (OAuth 2.1 + PKCE, RFC 7591) portable AI memory and item-level consented user context discovery.",
+    "developerName": "Protext",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://protext.org",
+    "supportURL": "https://protext.org/developers",
+    "privacyPolicyURL": "https://protext.org/privacy",
+    "defaultPrompt": [
+      "Fetch the PROTEXT/0.1 protocol summary, license, and specification URLs via Protext MCP.",
+      "Inspect Protext OpenID Connect and OAuth 2.1 PKCE discovery and context endpoints.",
+      "List Protext developer, demo, and documentation URLs to integrate Sign in with Context."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "screenshots": [],
+    "brandColor": "#4F46E5"
+  }
+}
