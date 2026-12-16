@@ -79,7 +79,7 @@ export default function LeadProtextPage() {
             Steward Protext: Lead the Open Portable AI Memory Protocol
           </h1>
           <p className="lede" style={{ marginTop: ".9rem" }}>
-            Protext gives every person a portable, user-owned context vault over standard OpenID Connect and OAuth 2.1 PKCE—with item-level consent and verifiable provenance receipts. Step in as founding steward or protocol lead through RSIO Vision and Persist Ventures Co-Foundathon.
+            Protext gives every person a portable, user-owned context vault over standard OpenID Connect and OAuth 2.1 PKCE—with item-level consent and verifiable provenance receipts. Step in as founding steward or protocol lead through RSIO Vision and Persist Co-Foundathon.
           </p>
 
           <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
@@ -124,7 +124,7 @@ export default function LeadProtextPage() {
                 <b>10-language developer documentation:</b> Complete specification (<code>/spec</code>), 9 English technical implementation guides (<code>/guides</code>), and 46 localized protocol hubs (<code>/lang</code>).
               </li>
               <li>
-                <b>Zero upfront domain acquisition cost:</b> Stewarded through RSIO and Persist Ventures so an accountable builder-operator can grow adoption across AI apps, agent frameworks, and open-identity communities.
+                <b>Zero upfront domain acquisition cost:</b> Stewarded through RSIO and Persist so an accountable builder-operator can grow adoption across AI apps, agent frameworks, and open-identity communities.
               </li>
             </ul>
           </section>

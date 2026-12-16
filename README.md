@@ -45,4 +45,4 @@ Everything a relying party needs is discoverable from `/.well-known/openid-confi
 
 0.1 — draft, live. Password auth; passkeys next. Personhood credentials are a reserved slot (spec §7). Contributions to the spec go through issues and PRs on this repo.
 
-MIT © Persist Ventures
+MIT © Persist
