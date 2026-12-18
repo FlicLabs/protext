@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.FlicLabs/protext",
+  "title": "Protext — OpenID Connect Portable AI Memory & Context Vault MCP",
+  "description": "Find the Protext specification, OpenID discovery metadata and public documentation.",
+  "version": "0.1.1",
+  "websiteUrl": "https://protext.org",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/FlicLabs/protext/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/FlicLabs/protext/main/assets/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/FlicLabs/protext",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://protext.org/api/mcp"
+    }
+  ]
+}

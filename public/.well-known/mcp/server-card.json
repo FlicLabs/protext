@@ -1,7 +1,7 @@
 {
   "serverInfo": {
     "name": "protext-mcp",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Protext (PROTEXT/0.1) public MCP server for open OIDC portable AI memory discovery."
   },
   "protocolVersion": "2025-03-26",
@@ -15,7 +15,36 @@
     "prompts": false
   },
   "authentication": {
-    "type": "oauth2",
-    "documentation": "https://protext.org/auth.md"
-  }
+    "type": "none",
+    "required": false
+  },
+  "tools": [
+    {
+      "name": "get_protocol_spec",
+      "description": "Return PROTEXT/0.1 protocol summary, license, and specification URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_oidc_discovery",
+      "description": "Return Protext OpenID Connect / OAuth 2.1 + PKCE discovery and context endpoints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_public_pages",
+      "description": "List primary documentation, developer, demo, and guide URLs on protext.org.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "description": "Find the Protext specification, OpenID discovery metadata and public documentation.",
+  "registryName": "io.github.FlicLabs/protext",
+  "usageNotice": "RSIO, the portfolio dashboard, receives the tool name, client category, duration and error status. It receives no search text or tool results."
 }

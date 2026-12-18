@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import {serve,type Envelope} from "./usage";
+import { NextResponse } from "next/server";
 
 const SERVER_INFO = {
   name: "protext-mcp",
-  version: "0.1.0",
+  version: "0.1.1",
 };
 
 const TOOLS = [
@@ -24,7 +25,7 @@ const TOOLS = [
 ];
 
 const CORS = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://protext.org",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization, Mcp-Session-Id",
 };
@@ -33,7 +34,12 @@ export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const origin=request.headers.get("origin");
+  if(origin && !["https://protext.org"].includes(origin))return new Response(null,{status:403});
+  if(request.headers.get("accept")?.toLowerCase().includes("text/event-stream")){
+    return new Response(null,{status:405,headers:{Allow:"POST, OPTIONS","Cache-Control":"no-store",Vary:"Accept, Origin"}});
+  }
   return NextResponse.json(
     {
       name: SERVER_INFO.name,
@@ -47,16 +53,11 @@ export async function GET() {
   );
 }
 
-export async function POST(req: NextRequest) {
-  let body: { jsonrpc?: string; id?: unknown; method?: string; params?: { name?: string } };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json(
-      { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } },
-      { status: 400, headers: CORS }
-    );
-  }
+export async function POST(req: Request) {
+  return serve(req, dispatch);
+}
+
+async function dispatch(body: Envelope) {
   const id = body.id ?? null;
   const method = body.method ?? "";
 

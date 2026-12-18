@@ -46,3 +46,9 @@ Everything a relying party needs is discoverable from `/.well-known/openid-confi
 0.1 — draft, live. Password auth; passkeys next. Personhood credentials are a reserved slot (spec §7). Contributions to the spec go through issues and PRs on this repo.
 
 MIT © Persist
+
+## Public MCP discovery
+
+Find the Protext specification, OpenID discovery metadata and public documentation. Connect to `https://protext.org/api/mcp` without a key. The three public tools return links to published documents. Access to private data remains subject to separate authorization.
+
+RSIO, the portfolio dashboard, receives the tool name, client category, duration and error status. It receives no search text or tool results.

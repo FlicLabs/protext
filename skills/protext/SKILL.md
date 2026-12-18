@@ -6,12 +6,12 @@ license: MIT
 compatibility: Streamable HTTP MCP client (https://protext.org/api/mcp)
 metadata:
   author: FlicLabs / Protext
-  version: "0.1.0"
+  version: "0.1.1"
   homepage: https://protext.org
   repository: https://github.com/FlicLabs/protext
 ---
 
-# Protext MCP Server (`protext-mcp` v0.1.0)
+# Protext MCP Server (`protext-mcp` v0.1.1)
 
 Use this skill whenever the user needs capabilities provided by **Protext** via its live Streamable HTTP Model Context Protocol (MCP) server.
 
@@ -46,3 +46,7 @@ claude mcp add --transport http protext https://protext.org/api/mcp
 - Call the live MCP tools directly rather than guessing or fabricating responses.
 - Verify required parameters against the live tool schema before invoking state-changing tools.
 - For full endpoint details and privacy/security terms, consult https://protext.org/developers and https://protext.org/privacy.
+
+## Public tool tracking
+
+RSIO, the portfolio dashboard, receives the tool name, client category, duration and error status. It receives no search text or tool results.

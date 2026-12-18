@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.FlicLabs/protext",
   "title": "Protext — OpenID Connect Portable AI Memory & Context Vault MCP",
-  "description": "PROTEXT/0.1 open OIDC portable AI memory MCP: protocol spec, OAuth 2.1 PKCE discovery & docs.",
-  "version": "0.1.0",
+  "description": "Find the Protext specification, OpenID discovery metadata and public documentation.",
+  "version": "0.1.1",
   "websiteUrl": "https://protext.org",
   "icons": [
     {
