@@ -35,9 +35,19 @@ const SPEC_JSON_LD = {
   ],
 };
 
+function enhanceSpecHtml(rawHtml: string): string {
+  // Mark the <200-char opening protocol summary paragraph as .lede and wrap tables for mobile zero-overflow scroll.
+  let pCount = 0;
+  const withLede = rawHtml.replace(/<p>/g, (match) => {
+    pCount += 1;
+    return pCount === 2 ? '<p class="lede">' : match;
+  });
+  return withLede.replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-wrap"><table>$1</table></div>');
+}
+
 export default async function Spec() {
   const md = await readFile(path.join(process.cwd(), "SPEC.md"), "utf8");
-  const html = await marked.parse(md, { gfm: true });
+  const html = enhanceSpecHtml(await marked.parse(md, { gfm: true }));
   return (
     <>
       <script
@@ -51,6 +61,7 @@ export default async function Spec() {
           <a href="/.well-known/openid-configuration">openid-configuration</a>
           <a href="/.well-known/protext.json">protext.json</a>
           <a href="/.well-known/jwks.json">jwks.json</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
           <Link href="/guides">Developer guides</Link>
           <Link href="/lang">10 languages</Link>
         </div>

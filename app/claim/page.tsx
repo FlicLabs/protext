@@ -5,13 +5,14 @@ import { ClaimForm } from "@/components/Forms";
 import { ProtextCheckoutButton } from "@/components/ProtextCheckoutButton";
 import { getUser } from "@/lib/auth";
 import { PROTEXT_PLANS } from "@/lib/checkout";
+import { safeNextPath } from "@/lib/oidc-protocol";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false }, title: "Claim your handle" };
 
 export default async function Claim({ searchParams }: { searchParams: Promise<{ handle?: string; next?: string }> }) {
   const q = await searchParams;
-  if (await getUser()) redirect(q.next && q.next.startsWith("/") ? q.next : "/me");
+  if (await getUser()) redirect(safeNextPath(q.next) ?? "/me");
   return (
     <>
       <Nav />

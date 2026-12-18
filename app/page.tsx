@@ -111,7 +111,7 @@ export default async function Home() {
           <div className="eyebrow">An open protocol · PROTEXT/0.1 · OpenID Connect + OAuth 2.1 PKCE</div>
           <h1 style={{ marginTop: ".8rem" }}>Sign in with Protext.</h1>
           <p className="lede" style={{ marginTop: "1rem" }}>
-            <strong>What is Protext?</strong> Protext (<code>PROTEXT/0.1</code>) is the free, MIT-licensed OpenID Connect vault that carries your portable AI memory, identity, work profile, and links across apps. Your context lives in a vault you own; every app receives only the items you tick, with a verifiable source receipt for each one.
+            Protext (<code>PROTEXT/0.1</code>) is the free MIT OpenID Connect vault for portable AI memory, identity, and work context—released item by item with verifiable source receipts.
           </p>
           <div
             aria-label="Protext verified quick facts"

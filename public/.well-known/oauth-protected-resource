@@ -2,5 +2,19 @@
   "resource": "https://protext.org/api/v0/context",
   "authorization_servers": ["https://protext.org"],
   "bearer_methods_supported": ["header"],
+  "scopes_supported": [
+    "openid",
+    "profile",
+    "email",
+    "offline_access",
+    "context:identity",
+    "context:contact",
+    "context:link",
+    "context:work",
+    "context:interest",
+    "context:memory",
+    "context:pref",
+    "context:*"
+  ],
   "resource_documentation": "https://protext.org/auth.md"
 }

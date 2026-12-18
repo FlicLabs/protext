@@ -4,6 +4,7 @@ import { APP_URL } from "@/lib/domain";
 export function GET() {
   const body = `User-agent: *
 Allow: /
+Allow: /api/mcp
 Disallow: /me
 Disallow: /oidc/
 Disallow: /api/

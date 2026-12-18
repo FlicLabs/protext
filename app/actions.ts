@@ -9,6 +9,7 @@ import { handleProblem, normalizeHandle } from "@/lib/handles";
 import { id, sha256, token } from "@/lib/ids";
 import { KIND_RE, categoryOf } from "@/lib/context";
 import { importAmericaCo, importTeamMeet, parseMemoryExport, type Draft } from "@/lib/importers";
+import { isSafeHttpUrl, parseHttpsUrl, safeNextPath, validateRegistrationRedirectUri } from "@/lib/oidc-protocol";
 
 export type ActionState = { error?: string; ok?: string; drafts?: Draft[]; provider?: string } | null;
 
@@ -51,8 +52,8 @@ export async function login(_: ActionState, fd: FormData): Promise<ActionState> 
   const [u] = await db.select().from(schema.users).where(who.includes("@") ? sql`lower(${schema.users.email}) = ${who}` : eq(schema.users.handle, who)).limit(1);
   if (!u || !(await verifyPassword(password, u.passwordHash))) return { error: "Wrong handle/email or password." };
   await createSession(u.id);
-  const next = str(fd, "next");
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/me");
+  const next = safeNextPath(str(fd, "next"));
+  redirect(next ?? "/me");
 }
 
 /* ---------- items ---------- */
@@ -113,8 +114,41 @@ export async function saveDrafts(fd: FormData): Promise<void> {
   let drafts: Draft[] = [];
   try { drafts = JSON.parse(raw); } catch { redirect("/me?err=drafts"); }
   const keep = new Set(fd.getAll("keep").map(String));
-  const rows = drafts.filter((d, i) => keep.has(String(i)) && KIND_RE.test(d.kind) && categoryOf(d.kind) && d.source?.provider)
-    .map((d) => ({ id: id(), userId: u.id, kind: d.kind, value: d.value, label: d.label ?? null, source: { ...d.source, importedAt: new Date().toISOString() }, visibility: "private" as const }));
+  const rows = drafts
+    .filter((d, i) => keep.has(String(i)) && typeof d?.kind === "string" && KIND_RE.test(d.kind) && categoryOf(d.kind) && typeof d.source?.provider === "string" && d.source.provider.trim().length > 0)
+    .flatMap((d) => {
+      // Sanitize imported values and source URLs to block javascript:/data: Stored XSS & oversized nested payloads
+      let safeValue: unknown = null;
+      if (typeof d.value === "string") {
+        const trimmed = d.value.trim().slice(0, 2000);
+        if (!trimmed) return [];
+        safeValue = trimmed;
+      } else if (d.kind.startsWith("link.") && d.value && typeof d.value === "object" && !Array.isArray(d.value)) {
+        const v = d.value as Record<string, unknown>;
+        if (typeof v.url !== "string" || !isSafeHttpUrl(v.url)) return [];
+        safeValue = {
+          url: v.url.slice(0, 2048),
+          ...(typeof v.label === "string" && v.label.trim() ? { label: v.label.trim().slice(0, 120) } : {}),
+        };
+      } else {
+        return [];
+      }
+      const safeSourceUrl = typeof d.source.url === "string" && isSafeHttpUrl(d.source.url) ? d.source.url.slice(0, 2048) : undefined;
+      return [{
+        id: id(),
+        userId: u.id,
+        kind: d.kind,
+        value: safeValue,
+        label: typeof d.label === "string" && d.label.trim() ? d.label.trim().slice(0, 120) : null,
+        source: {
+          provider: d.source.provider.trim().slice(0, 120),
+          ...(safeSourceUrl ? { url: safeSourceUrl } : {}),
+          importedAt: new Date().toISOString(),
+          ...(typeof d.source.evidence === "string" && d.source.evidence.trim() ? { evidence: d.source.evidence.trim().slice(0, 300) } : {}),
+        },
+        visibility: "private" as const,
+      }];
+    });
   // replace single-valued kinds (a name, a photo) rather than duplicating them
   const singles = Array.from(new Set(rows.filter((r) => !["work.", "interest.", "memory.", "link.social"].some((p) => r.kind.startsWith(p))).map((r) => r.kind)));
   for (const k of singles) await db.delete(schema.items).where(and(eq(schema.items.userId, u.id), eq(schema.items.kind, k)));
@@ -135,15 +169,23 @@ export async function revokeGrant(fd: FormData) {
 
 export async function registerClient(_: ActionState, fd: FormData): Promise<ActionState> {
   const u = await requireUser();
-  const name = str(fd, "name"); const website = str(fd, "website");
-  const uris = str(fd, "redirect_uris").split(/[\s,]+/).filter(Boolean);
+  const name = str(fd, "name").slice(0, 80); const websiteRaw = str(fd, "website");
+  const uris = Array.from(new Set(str(fd, "redirect_uris").split(/[\s,]+/).filter(Boolean)));
   if (name.length < 2) return { error: "Name your app." };
-  if (!uris.length) return { error: "At least one redirect URI." };
-  for (const r of uris) { try { const x = new URL(r); if (x.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(x.hostname)) return { error: `${r}: redirect URIs must be https (or localhost).` }; } catch { return { error: `${r} is not a URL.` }; } }
+  if (!uris.length || uris.length > 10) return { error: "Provide 1–10 redirect URIs." };
+  for (const r of uris) {
+    const check = validateRegistrationRedirectUri(r);
+    if (!check.ok) return { error: `${r}: ${check.reason}.` };
+  }
+  let website: string | null = null;
+  if (websiteRaw) {
+    website = parseHttpsUrl(websiteRaw);
+    if (!website) return { error: "Website must be a valid https:// URL." };
+  }
   const confidential = !!fd.get("confidential");
   const clientId = "px_" + id(12);
   const secret = confidential ? token(32) : null;
-  await db.insert(schema.clients).values({ id: clientId, secretHash: secret ? sha256(secret) : null, name, website: website || null, redirectUris: uris, ownerUserId: u.id });
+  await db.insert(schema.clients).values({ id: clientId, secretHash: secret ? sha256(secret) : null, name, website, redirectUris: uris, ownerUserId: u.id });
   revalidatePath("/developers");
   return { ok: secret ? `client_id: ${clientId}\nclient_secret: ${secret}\n\nThe secret is shown once.` : `client_id: ${clientId}\n(public client — use PKCE, no secret)` };
 }

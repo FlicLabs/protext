@@ -6,6 +6,7 @@ import { Footer, Nav } from "@/components/Chrome";
 import { AddItemForm, ImportForm } from "@/components/Forms";
 import { getUser } from "@/lib/auth";
 import { CATEGORIES, categoryOf, display, kindLabel, type Category } from "@/lib/context";
+import { isSafeHttpUrl } from "@/lib/oidc-protocol";
 import { deleteItem, toggleVisibility } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +47,7 @@ export default async function Me({ searchParams }: { searchParams: Promise<{ wel
                     <div>
                       <div className="kind">{kindLabel(it.kind)}{it.label && it.kind !== "link.social" ? ` · ${it.label}` : ""}</div>
                       <div className="val">{display(it.value)}</div>
-                      <div className="src">from {it.source.url ? <a href={it.source.url} target="_blank" rel="noreferrer">{it.source.provider}</a> : it.source.provider} · {new Date(it.updatedAt).toLocaleDateString()}{it.source.evidence ? ` · ${it.source.evidence}` : ""}</div>
+                      <div className="src">from {it.source.url && isSafeHttpUrl(it.source.url) ? <a href={it.source.url} target="_blank" rel="noopener noreferrer">{it.source.provider}</a> : it.source.provider} · {new Date(it.updatedAt).toLocaleDateString()}{it.source.evidence ? ` · ${it.source.evidence}` : ""}</div>
                     </div>
                     <form action={deleteItem}><input type="hidden" name="id" value={it.id} /><button type="submit" className="btn ghost sm" aria-label="Delete">×</button></form>
                   </div>

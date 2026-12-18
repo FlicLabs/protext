@@ -13,6 +13,7 @@ Protext lets people carry portable, typed context—identity, contact, links, wo
 - **JWKS:** https://protext.org/.well-known/jwks.json
 - **MCP Endpoint:** https://protext.org/api/mcp
 - **Specification:** https://protext.org/spec
+- **Full Agent Reference:** https://protext.org/llms-full.txt
 - **Developers Quickstart:** https://protext.org/developers
 - **Browser SDK:** https://protext.org/sdk.js
 - **Source (MIT):** https://github.com/FlicLabs/protext

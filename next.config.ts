@@ -3,11 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  outputFileTracingIncludes: { "/spec": ["./SPEC.md"] },
+  outputFileTracingIncludes: { "/spec": ["./SPEC.md"], "/llms-full.txt": ["./SPEC.md"] },
   async rewrites() {
     return {
       beforeFiles: [
         { source: "/", has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }], destination: "/llms.md" },
+        { source: "/spec", has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }], destination: "/llms-full.txt" },
       ],
     };
   },

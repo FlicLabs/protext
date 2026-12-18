@@ -106,10 +106,21 @@ export type PersonhoodCredential = {
 
 type Row = { id: string; kind: string; value: unknown; label: string | null; source: { provider: string; url?: string; importedAt: string; evidence?: string }; updatedAt: Date };
 
+function safePublicUrl(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" || u.protocol === "http:" ? raw : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function toWire(r: Row): WireItem {
+  const sourceUrl = safePublicUrl(r.source.url);
   return {
     id: r.id, kind: r.kind, value: r.value, ...(r.label ? { label: r.label } : {}),
-    source: { provider: r.source.provider, ...(r.source.url ? { url: r.source.url } : {}), imported_at: r.source.importedAt, ...(r.source.evidence ? { evidence: r.source.evidence } : {}) },
+    source: { provider: r.source.provider, ...(sourceUrl ? { url: sourceUrl } : {}), imported_at: r.source.importedAt, ...(r.source.evidence ? { evidence: r.source.evidence } : {}) },
     updated_at: r.updatedAt.toISOString(),
   };
 }
@@ -119,7 +130,13 @@ export function oidcClaims(items: WireItem[]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const it of items) {
     const k = KINDS[it.kind]?.oidc;
-    if (k && out[k] === undefined && typeof it.value === "string") out[k] = it.value;
+    if (!k || out[k] !== undefined) continue;
+    if (typeof it.value === "string") {
+      out[k] = it.value;
+    } else if (k === "website" && it.value && typeof it.value === "object") {
+      const url = (it.value as Record<string, unknown>).url;
+      if (typeof url === "string" && safePublicUrl(url)) out[k] = url;
+    }
   }
   if (out.email) out.email_verified = false; // 0.1 does not verify email ownership; say so rather than imply it
   return out;

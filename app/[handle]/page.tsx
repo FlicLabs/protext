@@ -6,6 +6,7 @@ import { Footer, Nav } from "@/components/Chrome";
 import { CATEGORIES, categoryOf, display, kindLabel, type Category } from "@/lib/context";
 import { HANDLE_RE } from "@/lib/handles";
 import { ISSUER } from "@/lib/domain";
+import { isSafeHttpUrl } from "@/lib/oidc-protocol";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +48,7 @@ export default async function Handle({ params }: { params: Promise<{ handle: str
       <Nav />
       <main className="wrap" style={{ padding: "2.5rem 1.25rem 0", maxWidth: 680 }}>
         <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-          {avatar ? <img src={avatar} alt="" width={72} height={72} style={{ borderRadius: 18, objectFit: "cover" }} /> : <div style={{ width: 72, height: 72, borderRadius: 18, background: "var(--bg-2)", display: "grid", placeItems: "center", fontSize: "1.6rem", fontWeight: 700 }}>{(name ?? handle).slice(0, 1).toUpperCase()}</div>}
+          {avatar && isSafeHttpUrl(avatar) ? <img src={avatar} alt="" width={72} height={72} style={{ borderRadius: 18, objectFit: "cover" }} /> : <div style={{ width: 72, height: 72, borderRadius: 18, background: "var(--bg-2)", display: "grid", placeItems: "center", fontSize: "1.6rem", fontWeight: 700 }}>{(name ?? handle).slice(0, 1).toUpperCase()}</div>}
           <div>
             <h1 style={{ fontSize: "1.9rem" }}>{name ?? `@${handle}`}</h1>
             <div className="mono small muted">protext.org/{handle}</div>
@@ -61,8 +62,8 @@ export default async function Handle({ params }: { params: Promise<{ handle: str
             {items.map((it) => (
               <div key={it.id} className="item" style={{ gridTemplateColumns: "1fr" }}>
                 <div><div className="kind">{kindLabel(it.kind)}{it.label && it.kind !== "link.social" ? ` · ${it.label}` : ""}</div>
-                  <div className="val">{typeof it.value === "object" && it.value && "url" in (it.value as object) ? <a href={(it.value as { url: string }).url} target="_blank" rel="noreferrer">{display(it.value)}</a> : display(it.value)}</div>
-                  <div className="src">from {it.source.url ? <a href={it.source.url} target="_blank" rel="noreferrer">{it.source.provider}</a> : it.source.provider}</div></div>
+                  <div className="val">{typeof it.value === "object" && it.value && "url" in (it.value as object) && isSafeHttpUrl((it.value as { url: string }).url) ? <a href={(it.value as { url: string }).url} target="_blank" rel="noopener noreferrer">{display(it.value)}</a> : display(it.value)}</div>
+                  <div className="src">from {it.source.url && isSafeHttpUrl(it.source.url) ? <a href={it.source.url} target="_blank" rel="noopener noreferrer">{it.source.provider}</a> : it.source.provider}</div></div>
               </div>
             ))}
           </div>

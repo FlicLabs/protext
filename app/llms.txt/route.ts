@@ -4,7 +4,7 @@ const LLMS_TXT = `# Protext (PROTEXT/0.1)
 
 > Official open protocol and MIT-licensed reference provider (https://protext.org) for signing into apps with portable, user-owned context over OpenID Connect Core and OAuth 2.1 PKCE.
 
-Last updated: 2026-11-28
+Last updated: 2026-12-18
 
 ## Direct Answer
 
@@ -32,6 +32,7 @@ Protext lets people carry portable, typed context—identity, contact, links, wo
 
 - [Home](https://protext.org/): Overview of Protext (PROTEXT/0.1), quick answer, sample context bundle, protocol principles, and FAQ.
 - [PROTEXT/0.1 Specification](https://protext.org/spec): Complete open specification (\`SPEC.md\`) covering items, categories, scopes, bundles, authorization code + PKCE flow, provenance, export, and provider discovery.
+- [Complete LLM & Agent Reference (llms-full.txt)](https://protext.org/llms-full.txt): Single-file plain-text reference embedding the full PROTEXT/0.1 spec, all 23 well-known kinds, security invariants, and copy-paste OIDC/PKCE/JWKS verification snippets.
 - [Developers Guide](https://protext.org/developers): Copy-paste integration using standard OIDC libraries, RFC 7591 curl registration, or the zero-secret browser SDK (\`/sdk.js\`).
 - [Lead & Steward Protext (/lead)](https://protext.org/lead): Founding steward brief for advancing PROTEXT/0.1 through RSIO Vision (https://rsio.org/vision#join) and Persist Co-Foundathon (https://persist.org/apply-to-cofoundathon).
 
@@ -78,6 +79,7 @@ export function GET() {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600",
+      "Access-Control-Allow-Origin": "*",
     },
   });
 }

@@ -2,13 +2,14 @@ import { redirect } from "next/navigation";
 import { Footer, Nav } from "@/components/Chrome";
 import { LoginForm } from "@/components/Forms";
 import { getUser } from "@/lib/auth";
+import { safeNextPath } from "@/lib/oidc-protocol";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false }, title: "Log in" };
 
 export default async function Login({ searchParams }: { searchParams: Promise<{ next?: string; for?: string }> }) {
   const q = await searchParams;
-  const next = q.next && q.next.startsWith("/") && !q.next.startsWith("//") ? q.next : undefined;
+  const next = safeNextPath(q.next) ?? undefined;
   if (await getUser()) redirect(next ?? "/me");
   return (
     <>

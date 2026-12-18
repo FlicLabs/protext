@@ -8,7 +8,7 @@
     "start": "next start",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/migrate.mjs",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "build:seo": "next build && node verification/check-seo-release.mjs",
     "postbuild": "node verification/check-seo-release.mjs"
   },

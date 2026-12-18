@@ -95,9 +95,7 @@ export default function ProtextPricingPage() {
             Free open protocol. Simple managed plans.
           </h1>
           <p className="lede" style={{ marginTop: ".75rem" }}>
-            The PROTEXT/0.1 specification and reference OIDC server are MIT-licensed and free to
-            self-host forever. Choose a managed plan below when you want zero-ops cloud hosting on{" "}
-            <code>protext.org</code> or verified Relying-Party app limits for production AI tools.
+            <code>PROTEXT/0.1</code> is MIT-licensed and free to self-host forever. Choose a managed plan below for zero-ops cloud hosting on <code>protext.org</code> or production relying-party limits.
           </p>
         </header>
 
