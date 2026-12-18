@@ -5,8 +5,28 @@
   "registration_endpoint": "https://protext.org/oidc/register",
   "revocation_endpoint": "https://protext.org/oidc/revoke",
   "jwks_uri": "https://protext.org/.well-known/jwks.json",
+  "protext_context_endpoint": "https://protext.org/api/v0/context",
+  "protext_metadata": "https://protext.org/.well-known/protext.json",
+  "scopes_supported": [
+    "openid",
+    "profile",
+    "email",
+    "offline_access",
+    "context:identity",
+    "context:contact",
+    "context:link",
+    "context:work",
+    "context:interest",
+    "context:memory",
+    "context:pref",
+    "context:*"
+  ],
   "response_types_supported": ["code"],
+  "response_modes_supported": ["query"],
   "grant_types_supported": ["authorization_code", "refresh_token"],
+  "token_endpoint_auth_methods_supported": ["none", "client_secret_basic", "client_secret_post"],
+  "revocation_endpoint_auth_methods_supported": ["none", "client_secret_basic", "client_secret_post"],
   "code_challenge_methods_supported": ["S256"],
+  "authorization_response_iss_parameter_supported": true,
   "service_documentation": "https://protext.org/spec"
 }

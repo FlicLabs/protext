@@ -9,13 +9,27 @@
  */
 (function () {
   var me = document.currentScript;
-  var ISSUER = (me && me.getAttribute("data-issuer")) || (me && me.src ? new URL(me.src).origin : "https://protext.org");
+  var ISSUER = ((me && me.getAttribute("data-issuer")) || (me && me.src ? new URL(me.src).origin : "https://protext.org")).replace(/\/+$/, "");
   var KEY = "protext:pkce";
 
   function b64url(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function rand(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return b64url(a); }
   function sha256(s) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); }
   function here() { var u = new URL(location.href); u.search = ""; u.hash = ""; return u.toString(); }
+  function decodeJwtPayload(jwt) {
+    if (typeof jwt !== "string") return null;
+    var parts = jwt.split(".");
+    if (parts.length !== 3) return null;
+    try {
+      var b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      return JSON.parse(atob(b64));
+    } catch (_) { return null; }
+  }
+  function isSafeHttpUrl(s) {
+    if (typeof s !== "string") return false;
+    try { var u = new URL(s); return u.protocol === "https:" || u.protocol === "http:"; } catch (_) { return false; }
+  }
 
   var Protext = {
     issuer: ISSUER,
@@ -23,20 +37,29 @@
     /** Redirects to the consent screen. Resolves nothing — the page navigates away. */
     signIn: function (o) {
       o = o || {};
-      var verifier = rand(48), state = rand(16);
+      if (!o.clientId || typeof o.clientId !== "string") return Promise.reject(new Error("clientId is required"));
+      var issuer = (o.issuer || ISSUER).replace(/\/+$/, "");
+      var verifier = rand(48), state = rand(24), nonce = o.nonce || rand(16);
       var redirectUri = o.redirectUri || here();
       return sha256(verifier).then(function (h) {
-        sessionStorage.setItem(KEY, JSON.stringify({ verifier: verifier, state: state, redirectUri: redirectUri, clientId: o.clientId }));
-        var u = new URL(ISSUER + "/oidc/authorize");
+        sessionStorage.setItem(KEY, JSON.stringify({
+          verifier: verifier,
+          state: state,
+          nonce: nonce,
+          redirectUri: redirectUri,
+          clientId: o.clientId,
+          issuer: issuer,
+        }));
+        var u = new URL(issuer + "/oidc/authorize");
         u.searchParams.set("client_id", o.clientId);
         u.searchParams.set("redirect_uri", redirectUri);
         u.searchParams.set("response_type", "code");
         u.searchParams.set("scope", o.scope || "openid profile email");
         u.searchParams.set("state", state);
+        u.searchParams.set("nonce", nonce);
         u.searchParams.set("code_challenge", b64url(h));
         u.searchParams.set("code_challenge_method", "S256");
         if (o.prompt) u.searchParams.set("prompt", o.prompt);
-        if (o.nonce) u.searchParams.set("nonce", o.nonce);
         location.assign(u.toString());
       });
     },
@@ -45,22 +68,81 @@
     handleCallback: function (o) {
       o = o || {};
       var q = new URLSearchParams(location.search);
-      if (q.get("error")) { var e = new Error(q.get("error_description") || q.get("error")); e.code = q.get("error"); Protext._clean(); return Promise.reject(e); }
-      var code = q.get("code"); if (!code) return Promise.resolve(null);
       var saved = {}; try { saved = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (_) {}
-      if (!saved.verifier || saved.state !== q.get("state")) return Promise.reject(new Error("state mismatch — start the sign-in again"));
-      var body = new URLSearchParams({ grant_type: "authorization_code", code: code, redirect_uri: saved.redirectUri, client_id: o.clientId || saved.clientId, code_verifier: saved.verifier });
-      return fetch(ISSUER + "/oidc/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: body }).then(function (r) { return r.json(); }).then(function (j) {
+      var expectedIssuer = (o.issuer || saved.issuer || ISSUER).replace(/\/+$/, "");
+      var iss = q.get("iss");
+      if (q.get("error")) {
+        if (!saved.state || saved.state === q.get("state")) sessionStorage.removeItem(KEY);
+        var err = new Error(q.get("error_description") || q.get("error"));
+        err.code = q.get("error");
+        Protext._clean();
+        return Promise.reject(err);
+      }
+      var code = q.get("code"); if (!code) return Promise.resolve(null);
+      if (iss && iss !== expectedIssuer) {
         sessionStorage.removeItem(KEY); Protext._clean();
-        if (j.error) { var e = new Error(j.error_description || j.error); e.code = j.error; throw e; }
+        return Promise.reject(new Error("issuer mismatch — aborting sign-in"));
+      }
+      if (!saved.verifier || !saved.state || saved.state !== q.get("state")) {
+        return Promise.reject(new Error("state mismatch — start the sign-in again"));
+      }
+      var clientId = o.clientId || saved.clientId;
+      if (!clientId || (o.clientId && saved.clientId && o.clientId !== saved.clientId)) {
+        sessionStorage.removeItem(KEY); Protext._clean();
+        return Promise.reject(new Error("client_id mismatch — start the sign-in again"));
+      }
+      var body = new URLSearchParams({
+        grant_type: "authorization_code",
+        code: code,
+        redirect_uri: saved.redirectUri,
+        client_id: clientId,
+        code_verifier: saved.verifier,
+      });
+      return fetch(expectedIssuer + "/oidc/token", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: body,
+      }).then(function (r) {
+        return r.text().then(function (txt) {
+          var j = null; try { j = JSON.parse(txt); } catch (_) {}
+          return { ok: r.ok, status: r.status, json: j };
+        });
+      }).then(function (res) {
+        sessionStorage.removeItem(KEY); Protext._clean();
+        var j = res.json;
+        if (!res.ok || !j) {
+          var e = new Error((j && (j.error_description || j.error)) || ("Token exchange failed (HTTP " + res.status + ")"));
+          e.code = (j && j.error) || "token_error";
+          throw e;
+        }
+        if (j.error) { var e2 = new Error(j.error_description || j.error); e2.code = j.error; throw e2; }
+        if (j.id_token) {
+          var payload = decodeJwtPayload(j.id_token);
+          if (!payload) throw new Error("malformed id_token");
+          if (payload.iss !== expectedIssuer) throw new Error("id_token issuer mismatch");
+          var audOk = Array.isArray(payload.aud) ? payload.aud.indexOf(clientId) !== -1 : payload.aud === clientId;
+          if (!audOk) throw new Error("id_token audience mismatch");
+          if (saved.nonce && payload.nonce !== saved.nonce) throw new Error("id_token nonce mismatch");
+        }
         Protext.last = j;
         return j;
       });
     },
 
     /** Fetches the live bundle again with an access token (a grant keeps working until revoked). */
-    context: function (accessToken) {
-      return fetch(ISSUER + "/api/v0/context", { headers: { authorization: "Bearer " + accessToken } }).then(function (r) { return r.json(); });
+    context: function (accessToken, issuerOverride) {
+      var issuer = (issuerOverride || ISSUER).replace(/\/+$/, "");
+      return fetch(issuer + "/api/v0/context", { headers: { authorization: "Bearer " + accessToken } }).then(function (r) {
+        return r.text().then(function (txt) {
+          var j = null; try { j = JSON.parse(txt); } catch (_) {}
+          if (!r.ok || !j) {
+            var e = new Error((j && (j.error_description || j.error)) || ("Context request failed (HTTP " + r.status + ")"));
+            e.code = (j && j.error) || "context_error";
+            throw e;
+          }
+          return j;
+        });
+      });
     },
 
     /** First item of a kind, as a string. */
@@ -83,7 +165,8 @@
         if (!vals.length) continue;
         var v = vals.length > 1 && (el.tagName === "TEXTAREA") ? vals.join("\n") : vals[0];
         if ("value" in el) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
-        else if (el.tagName === "IMG") el.src = v; else el.textContent = v;
+        else if (el.tagName === "IMG") { if (!isSafeHttpUrl(v)) continue; el.src = v; }
+        else el.textContent = v;
         el.setAttribute("data-protext-filled", "1"); n++;
       }
       return n;

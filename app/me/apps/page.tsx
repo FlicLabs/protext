@@ -4,6 +4,7 @@ import { eq, desc } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { Footer, Nav } from "@/components/Chrome";
 import { getUser } from "@/lib/auth";
+import { isSafeHttpUrl, safeHostname } from "@/lib/oidc-protocol";
 import { revokeGrant } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export default async function Apps() {
           {grants.map(({ g, c }) => (
             <div key={g.id} className="card" style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
               <div>
-                <b>{c.name}</b> {c.website && <a className="small muted" href={c.website} target="_blank" rel="noreferrer">{new URL(c.website).hostname}</a>}
+                <b>{c.name}</b> {c.website && isSafeHttpUrl(c.website) && <a className="small muted" href={c.website} target="_blank" rel="noopener noreferrer">{safeHostname(c.website)}</a>}
                 <div className="small muted">{g.itemIds.length} items · scopes <code>{g.scopes.join(" ")}</code> · since {new Date(g.createdAt).toLocaleDateString()}</div>
               </div>
               <div style={{ display: "flex", gap: ".5rem" }}>

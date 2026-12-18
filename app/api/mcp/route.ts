@@ -113,6 +113,7 @@ async function dispatch(body: Envelope) {
           "https://protext.org/demo",
           "https://protext.org/guides",
           "https://protext.org/llms.txt",
+          "https://protext.org/llms-full.txt",
         ],
       };
     } else {

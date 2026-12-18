@@ -2,7 +2,9 @@
 
 **Status:** Draft 0.1 · September 2026 · MIT · [github.com/FlicLabs/protext](https://github.com/FlicLabs/protext)
 
-Protext is an open protocol for signing into an application with context the person owns. It is a profile of OpenID Connect: an ordinary OIDC relying party can sign a person in with Protext today and receive a name and email; a Protext-aware relying party additionally receives a **context bundle** — typed items with provenance — limited to exactly the items the person ticked.
+Protext (PROTEXT/0.1) is an open OpenID Connect + OAuth 2.1 PKCE protocol for signing into apps with user-owned, item-level consented context bundles and provenance.
+
+An ordinary OIDC relying party can sign a person in with Protext today and receive a name and email; a Protext-aware relying party additionally receives a **context bundle** — typed items with provenance — limited to exactly the items the person ticked.
 
 The reference provider runs at `https://protext.org`. Anyone may run another; §8 describes how relying parties find them.
 
@@ -139,7 +141,7 @@ The bundle is delivered three ways, all carrying identical content:
 
 1. **Inline on the token response** as `context` (§6.2) — so a single round-trip yields sign-in and context together.
 2. **`GET /api/v0/context`** with the access token — the live value of the grant, any time (§6.3).
-3. **Signed**, as `context_token` on the token response, or `GET /api/v0/context?format=jwt` — an RS256 JWS whose payload is `{ "sub", "protext": <bundle> }`, issuer = provider, audience = `client_id`, verifiable against the provider's JWKS. Use it when the bundle has to be handed to a third party who needs to know where it came from.
+3. **Signed**, as `context_token` on the token response, or `GET /api/v0/context?format=jwt` — an RS256 JWS (protected header `typ: "protext+jwt"`, RFC 8725 §3.11) whose payload is `{ "sub", "protext": <bundle> }`, issuer = provider, audience = `client_id`, verifiable against the provider's JWKS. Use it when the bundle has to be handed to a third party who needs to know where it came from.
 
 ## 6. Flow
 
@@ -153,7 +155,7 @@ The provider shows the **consent screen**: for every category the scopes unlock,
 
 If a grant for this RP already covers the requested scopes and `prompt` is not `consent`, the provider may skip the screen and re-issue the existing grant (single sign-on). It must not widen the grant silently.
 
-The redirect back carries `code`, `state`, and `iss` (RFC 9207).
+The redirect back carries `code`, `state`, and `iss` (RFC 9207) on success, and `error`, `state`, and `iss` on error responses.
 
 ### 6.2 Token request
 
@@ -217,7 +219,7 @@ A person's Protext address is `<handle>@<provider>` or the URL `https://<provide
 
 ## 9. Security considerations and roadmap
 
-- PKCE is mandatory for public clients and the only accepted method is S256. Redirect URIs are matched exactly. Codes live five minutes and are single-use with replay detection. Access tokens are opaque and stored hashed; refresh tokens rotate.
+- PKCE is mandatory for public clients and the only accepted method is S256 (RFC 7636 verifier 43–128 unreserved chars, exact 43-char base64url challenge). Redirect URIs are matched strictly (HTTPS, or HTTP loopback per RFC 8252 §7.3 with identical host, path, and query and no fragments or credentials). Codes live five minutes and are atomically single-use with replay detection. Access tokens are opaque and stored hashed; refresh tokens rotate atomically and support RFC 6749 §6 downscoping without escalation. `context_token` carries explicit header `typ: "protext+jwt"` to prevent cross-JWT substitution with `id_token`, and `id_token` emits `at_hash`.
 - The reference provider uses password authentication in 0.1. **Passkeys (WebAuthn)** are the planned primary credential for 0.2 — a person's provider account should be bound to a key, which is also the natural anchor for §7.
 - Email is released with `email_verified: false` until the provider verifies it. Do not rely on Protext emails for account recovery without your own verification.
 - `source.url` is a *pointer*, not a proof. A verifier who cares must visit it. Providers must not put URLs there that reveal more than the item itself.
