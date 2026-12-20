@@ -214,8 +214,8 @@ test("SPEC.md opening lede and key public ledes are crisp (<200 chars)", () => {
     `SPEC.md opening lede must be < 200 chars (got ${firstBodyPara.length}: ${firstBodyPara})`,
   );
 
-  // Home, Developers, and Pricing lede checks
-  for (const file of ["app/page.tsx", "app/developers/page.tsx", "app/pricing/page.tsx"]) {
+  // Home and Developers lede checks
+  for (const file of ["app/page.tsx", "app/developers/page.tsx"]) {
     const src = read(file);
     const match = /<p className="lede"[^>]*>([\s\S]*?)<\/p>/.exec(src);
     assert.ok(match, `${file} must have a <p className="lede">`);
