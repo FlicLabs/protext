@@ -10,8 +10,18 @@ const mono = { variable: "__variable_747d7b" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: { default: "Protext: Portable AI Memory & Open OIDC Sign-In Vault", template: "%s · Protext" },
-  description: "Carry portable AI memory, identity, work & links across apps with Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with item-level consent & demo.",
+  title: { default: "Protext — Sign In With Portable AI Memory & Open OIDC Vault", template: "%s · Protext" },
+  description: "Carry portable AI memory, identity, work & links across apps with Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with item-level consent & live demo.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   openGraph: { siteName: "Protext", type: "website", images: ["/og.png"], 
   videos: [{"url":"https://protext.org/assets/home-motion-20261024.mp4","width":1200,"height":630,"type":"video/mp4"}],
@@ -75,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
         <link rel="preload" as="font" type="font/woff2" href="/fonts/published/e4af272ccee01ff0-s.p.woff2" crossOrigin="anonymous" />
         <link rel="preload" as="font" type="font/woff2" href="/fonts/published/558ca1a6aa3cb55e-s.p.woff2" crossOrigin="anonymous" />
         <script
