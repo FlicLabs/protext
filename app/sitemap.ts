@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const guideEntries: MetadataRoute.Sitemap = [
-    { url: `${APP_URL}/pricing` },
     { url: `${APP_URL}/lead` },
     { url: `${APP_URL}/guides` },
     ...GUIDE_SLUGS.map((slug) => ({ url: `${APP_URL}/guides/${slug}` })),

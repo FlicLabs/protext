@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StaticFooter, StaticNav, safeJsonLd } from "@/components/StaticChrome";
-import { StickyOfferBar } from "@/components/StickyOfferBar";
 import { APP_URL } from "@/lib/domain";
 import { getGuide, GUIDES, GUIDE_SLUGS } from "@/lib/guides-data";
 
@@ -193,8 +192,7 @@ export default async function GuideDetailPage({
               </p>
             </div>
             <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
-              <Link href="/pricing" className="btn accent" data-vital-event="offer_clicked" data-vital-path="/pricing">Managed Plans ($9/mo) →</Link>
-              <Link href="/developers" className="btn" data-vital-event="offer_clicked" data-vital-path="/developers">Developer Quickstart</Link>
+              <Link href="/developers" className="btn accent" data-vital-event="offer_clicked" data-vital-path="/developers">Developer Quickstart</Link>
               <Link href="/spec" className="btn ghost" data-vital-event="offer_clicked" data-vital-path="/spec">Read PROTEXT/0.1 Spec</Link>
               <Link href="/lead" className="btn ghost" data-vital-event="operator_applied" data-vital-path="/lead">Lead Protext</Link>
               <Link href="/lang" className="btn ghost">10 Languages</Link>
@@ -239,7 +237,6 @@ export default async function GuideDetailPage({
         </article>
       </main>
       <StaticFooter />
-      <StickyOfferBar />
     </>
   );
 }
