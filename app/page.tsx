@@ -51,7 +51,7 @@ const HOME_JSON_LD = {
       "@type": "WebPage",
       "@id": `${APP_URL}/#webpage`,
       url: APP_URL,
-      name: "Protext — Portable AI Memory & Open OIDC Sign-In Vault (MIT)",
+      name: "Protext — Sign In With Portable AI Memory & Open OIDC Vault",
       description:
         "Carry portable AI memory, identity, work & links across apps with Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with item-level consent & live demo.",
       isPartOf: { "@id": `${APP_URL}/#website` },
