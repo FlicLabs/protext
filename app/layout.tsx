@@ -10,8 +10,8 @@ const mono = { variable: "__variable_747d7b" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: { default: "Protext — Sign In With Portable AI Memory & Open OIDC Vault", template: "%s · Protext" },
-  description: "Carry portable AI memory, identity, work & links across apps with Protext (PROTEXT/0.1). Free MIT OpenID Connect vault with item-level consent & live demo.",
+  title: { default: "Protext — Portable AI Memory & OpenID Connect Vault", template: "%s · Protext" },
+  description: "Sign in with Protext (PROTEXT/0.1) to carry portable AI memory, identity & work across apps. Free MIT OpenID Connect vault with item-level consent & live demo.",
   robots: {
     index: true,
     follow: true,
