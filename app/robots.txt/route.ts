@@ -34,6 +34,12 @@ Allow: /api/mcp
 Disallow: /me
 Disallow: /oidc/
 
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /api/mcp
+Disallow: /me
+Disallow: /oidc/
+
 User-agent: Claude-Web
 Allow: /
 Allow: /api/mcp
@@ -53,6 +59,12 @@ Disallow: /me
 Disallow: /oidc/
 
 User-agent: Google-Extended
+Allow: /
+Allow: /api/mcp
+Disallow: /me
+Disallow: /oidc/
+
+User-agent: Applebot-Extended
 Allow: /
 Allow: /api/mcp
 Disallow: /me
